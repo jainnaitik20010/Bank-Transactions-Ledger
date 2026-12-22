@@ -265,8 +265,7 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    button:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
-    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    button:hover { background: var(--primary-hover); transform: translateY(-1px); }
 
     button.light { background: rgba(255, 255, 255, 0.95); color: #0f172a; border-color: transparent; padding: 8px 12px; font-size: 0.86rem; }
     button.light:hover { background: #fff; }
@@ -349,7 +348,6 @@
     .fy-section { border: 1px solid var(--border); border-radius: 14px; overflow: visible; margin-bottom: 22px; background: #fff; }
     .fy-header { background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 100%); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); border-radius: 13px 13px 0 0; }
     .fy-badge { background: var(--primary); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
-    .fy-header-meta { font-size: 0.84rem; font-weight: 700; color: #334155; background: #fff; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 999px; }
 
     .table-wrap { overflow-x: auto; overflow-y: visible; }
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
@@ -502,7 +500,6 @@
               <option value="CREDIT">Only Credits</option>
             </select>
           </div>
-          <button type="button" class="secondary" id="fyCountsBtn">FY Tx Counts</button>
         </div>
         <div class="toolbar-group">
           <button type="button" class="secondary" id="exportCsvBtn">Export CSV</button>
@@ -518,29 +515,6 @@
       <div class="status-note no-print" id="importStatus" role="status"></div>
       <div id="fyContainer"></div>
     </main>
-  </div>
-
-  <!-- FY Transaction Counts Modal -->
-  <div class="modal-backdrop" id="fyCountsModal" role="dialog" aria-modal="true" aria-labelledby="fyCountsTitle">
-    <div class="modal">
-      <h2 id="fyCountsTitle">Transactions per Financial Year</h2>
-      <div class="table-wrap" style="margin-bottom: 16px;">
-        <table>
-          <thead>
-            <tr>
-              <th>Financial Year</th>
-              <th class="num">Total Tx</th>
-              <th class="num">Debits</th>
-              <th class="num">Credits</th>
-            </tr>
-          </thead>
-          <tbody id="fyCountsBody"></tbody>
-        </table>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="secondary" id="closeFyCountsBtn">Close</button>
-      </div>
-    </div>
   </div>
 
   <!-- Edit Account Modal -->
@@ -632,6 +606,10 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs";
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyB33UjPmgG4GbY1WRposBHkUyfQnz27YiI",
@@ -640,7 +618,7 @@
       storageBucket: "bank-transaction-ledger-f5703.firebasestorage.app",
       messagingSenderId: "380205762080",
       appId: "1:380205762080:web:3ec7ec525b7d23356d5e45"
-    };[cite: 6]
+    };
 
     const hasFirebaseConfig = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
     let auth = null, db = null, currentUser = null;
@@ -654,19 +632,8 @@
     const LOCAL_SESSION_KEY = "bank_ledger_local_session_v3";
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-    let authMode = "login", editingTxId = null, pdfjsPromise = null;
+    let authMode = "login", editingTxId = null;
     let appState = { activeAccountId: null, accounts: [] };
-
-    async function loadPdfJs() {
-      if (!pdfjsPromise) {
-        pdfjsPromise = import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs").then((mod) => {
-          mod.GlobalWorkerOptions.workerSrc =
-            "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs";
-          return mod;
-        });
-      }
-      return pdfjsPromise;
-    }
 
     const els = {
       authShell: document.getElementById("authShell"), appShell: document.getElementById("appShell"),
@@ -687,8 +654,6 @@
       statOpening: document.getElementById("statOpening"), statDebit: document.getElementById("statDebit"),
       statCredit: document.getElementById("statCredit"), statBalance: document.getElementById("statBalance"),
       fyFilter: document.getElementById("fyFilter"), typeFilter: document.getElementById("typeFilter"),
-      fyCountsBtn: document.getElementById("fyCountsBtn"), fyCountsModal: document.getElementById("fyCountsModal"),
-      fyCountsBody: document.getElementById("fyCountsBody"), closeFyCountsBtn: document.getElementById("closeFyCountsBtn"),
       fyContainer: document.getElementById("fyContainer"), exportCsvBtn: document.getElementById("exportCsvBtn"),
       importStatementInput: document.getElementById("importStatementInput"), importStatus: document.getElementById("importStatus"),
       printBtn: document.getElementById("printBtn"), clearTxBtn: document.getElementById("clearTxBtn"),
@@ -726,9 +691,15 @@
       return `FY ${startYear}-${String((startYear + 1) % 100).padStart(2, "0")}`;
     }
 
-    function getAccountType(acc) { return acc.accountType === "Current Account" ? "Current Account" : "Savings Account"; }
-    function getHolderLabel(acc) { return (acc.holderName || "").trim() || "Unnamed Holder"; }
-    function getBankLabel(acc) { return (acc.bankName || "").trim() || "Primary Bank"; }
+    function getAccountType(acc) {
+      return acc.accountType === "Current Account" ? "Current Account" : "Savings Account";
+    }
+    function getHolderLabel(acc) {
+      return (acc.holderName || "").trim() || "Unnamed Holder";
+    }
+    function getBankLabel(acc) {
+      return (acc.bankName || "").trim() || "Primary Bank";
+    }
 
     function createDefaultState() {
       const id = uid("acc");
@@ -808,24 +779,17 @@
 
     els.authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!auth) { setAuthMessage("Firebase Auth is not configured.", "error"); return; }
       const email = els.authEmail.value.trim(), password = els.authPassword.value;
       setAuthMessage("");
-      els.authSubmitBtn.disabled = true;
-      try {
-        if (authMode === "reset") {
-          await sendPasswordResetEmail(auth, email);
-          setAuthMessage("Password reset link sent to your email.", "success");
-        } else if (authMode === "signup") {
-          await createUserWithEmailAndPassword(auth, email, password);
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
-      } catch (err) {
-        setAuthMessage(err.message || "Authentication failed.", "error");
-      } finally {
-        els.authSubmitBtn.disabled = false;
+      if (authMode === "reset") {
+        try { await sendPasswordResetEmail(auth, email); setAuthMessage("Password reset link sent to your email.", "success"); }
+        catch (err) { setAuthMessage(err.message || "Could not send reset email.", "error"); }
+        return;
       }
+      try {
+        if (authMode === "signup") await createUserWithEmailAndPassword(auth, email, password);
+        else await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) { setAuthMessage(err.message || "Authentication failed.", "error"); }
     });
 
     els.avatarBtn.addEventListener("click", (e) => { e.stopPropagation(); els.avatarBtn.setAttribute("aria-expanded", String(els.avatarMenu.classList.toggle("open"))); });
@@ -836,6 +800,7 @@
 
     function closeAllRowMenus() { document.querySelectorAll(".row-menu.open").forEach((m) => m.classList.remove("open")); }
 
+    // 3-Step Cascade: Account Type -> Account Holder Name -> Bank Name
     function renderAccountSelectors() {
       const activeAcc = getActiveAccount();
       const activeType = getAccountType(activeAcc);
@@ -879,7 +844,7 @@
 
       for (const tx of sorted) {
         const fy = getFinancialYear(tx.date), debit = round2(tx.debit), credit = round2(tx.credit);
-        if (!fyGroups.has(fy)) fyGroups.set(fy, { fy, opening: running, debit: 0, credit: 0, closing: running, txCount: 0, debitCount: 0, creditCount: 0, rows: [] });
+        if (!fyGroups.has(fy)) fyGroups.set(fy, { fy, opening: running, debit: 0, credit: 0, closing: running, rows: [] });
         running = round2(running - debit + credit);
         totalDebit = round2(totalDebit + debit);
         totalCredit = round2(totalCredit + credit);
@@ -887,9 +852,6 @@
         group.debit = round2(group.debit + debit);
         group.credit = round2(group.credit + credit);
         group.closing = running;
-        group.txCount += 1;
-        if (debit > 0) group.debitCount += 1;
-        if (credit > 0) group.creditCount += 1;
         if (typeFilter === "ALL" || (typeFilter === "DEBIT" && debit > 0) || (typeFilter === "CREDIT" && credit > 0)) {
           group.rows.push({ id: tx.id, date: tx.date, chqNo: tx.chqNo, particulars: tx.particulars, debit, credit, balance: running });
         }
@@ -923,49 +885,20 @@
               <td class="num credit">${r.credit ? fmt(r.credit) : ""}</td>
               <td class="num"><strong>${fmt(r.balance)}</strong></td>
             </tr>`).join("");
-          return `<section class="fy-section"><div class="fy-header"><span class="fy-badge">${escapeHtml(g.fy)}</span><span class="fy-header-meta">${g.txCount} transaction${g.txCount === 1 ? "" : "s"}</span></div><div class="table-wrap"><table><thead><tr><th>Transaction Date</th><th>Chq No</th><th>Particulars</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr class="fy-total-row"><td colspan="3">${escapeHtml(g.fy)} Totals</td><td class="num debit">${fmt(g.debit)}</td><td class="num credit">${fmt(g.credit)}</td><td class="num">${fmt(g.closing)}</td></tr></tfoot></table></div></section>`;
+          return `<section class="fy-section"><div class="fy-header"><span class="fy-badge">${escapeHtml(g.fy)}</span></div><div class="table-wrap"><table><thead><tr><th>Transaction Date</th><th>Chq No</th><th>Particulars</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr class="fy-total-row"><td colspan="3">${escapeHtml(g.fy)} Totals</td><td class="num debit">${fmt(g.debit)}</td><td class="num credit">${fmt(g.credit)}</td><td class="num">${fmt(g.closing)}</td></tr></tfoot></table></div></section>`;
         }).join("");
       }
       if (shouldPersist) persistState();
     }
-
-    function openFyCountsModal() {
-      const acc = getActiveAccount(); if (!acc) return;
-      const counts = new Map();
-      const sorted = acc.transactions.map((tx, idx) => ({ ...tx, _idx: idx })).sort((a, b) => a.date.localeCompare(b.date) || a._idx - b._idx);
-      for (const tx of sorted) {
-        const fy = getFinancialYear(tx.date);
-        if (!counts.has(fy)) counts.set(fy, { total: 0, debit: 0, credit: 0 });
-        const entry = counts.get(fy);
-        entry.total += 1;
-        if (round2(tx.debit) > 0) entry.debit += 1;
-        if (round2(tx.credit) > 0) entry.credit += 1;
-      }
-      const keys = Array.from(counts.keys()).sort();
-      if (!keys.length) {
-        els.fyCountsBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No transactions in this account.</td></tr>`;
-      } else {
-        let grandTotal = 0, grandDebit = 0, grandCredit = 0;
-        const rowsHtml = keys.map((fy) => {
-          const c = counts.get(fy);
-          grandTotal += c.total; grandDebit += c.debit; grandCredit += c.credit;
-          return `<tr><td><strong>${escapeHtml(fy)}</strong></td><td class="num">${c.total}</td><td class="num debit">${c.debit}</td><td class="num credit">${c.credit}</td></tr>`;
-        }).join("");
-        els.fyCountsBody.innerHTML = rowsHtml + `<tr class="fy-total-row"><td>Total</td><td class="num">${grandTotal}</td><td class="num debit">${grandDebit}</td><td class="num credit">${grandCredit}</td></tr>`;
-      }
-      els.fyCountsModal.classList.add("open");
-    }
-
-    els.fyCountsBtn.addEventListener("click", openFyCountsModal);
-    els.closeFyCountsBtn.addEventListener("click", () => els.fyCountsModal.classList.remove("open"));
-    els.fyCountsModal.addEventListener("click", (e) => { if (e.target === els.fyCountsModal) els.fyCountsModal.classList.remove("open"); });
 
     els.typeSelect.addEventListener("change", (e) => {
       const match = appState.accounts.find((a) => getAccountType(a) === e.target.value);
       if (match) { appState.activeAccountId = match.id; els.fyFilter.value = "ALL"; render(); }
     });
     els.holderSelect.addEventListener("change", (e) => {
-      const match = appState.accounts.find((a) => getAccountType(a) === els.typeSelect.value && getHolderLabel(a) === e.target.value);
+      const match = appState.accounts.find(
+        (a) => getAccountType(a) === els.typeSelect.value && getHolderLabel(a) === e.target.value
+      );
       if (match) { appState.activeAccountId = match.id; els.fyFilter.value = "ALL"; render(); }
     });
     els.bankSelect.addEventListener("change", (e) => {
@@ -1047,7 +980,7 @@
     });
 
     document.addEventListener("click", (e) => { if (!e.target.closest(".row-menu")) closeAllRowMenus(); if (!e.target.closest("#avatarMenu")) { els.avatarMenu.classList.remove("open"); els.avatarBtn.setAttribute("aria-expanded", "false"); } });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAllRowMenus(); els.avatarMenu.classList.remove("open"); els.fyCountsModal.classList.remove("open"); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAllRowMenus(); els.avatarMenu.classList.remove("open"); } });
 
     function openModal() { els.newAccountForm.reset(); els.mAccountType.value = "Savings Account"; els.mOpening.value = "0.00"; els.accountModal.classList.add("open"); els.mHolderName.focus(); }
     function closeModal() { els.accountModal.classList.remove("open"); }
@@ -1140,7 +1073,6 @@
     }
 
     async function extractPdfTransactions(file) {
-      const pdfjsLib = await loadPdfJs();
       const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
       const lines = [];
       for (let p = 1; p <= pdf.numPages; p++) {
