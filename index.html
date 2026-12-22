@@ -35,7 +35,6 @@
       min-height: 100vh;
     }
 
-    /* Auth Gate */
     .auth-shell {
       max-width: 440px;
       margin: 48px auto;
@@ -53,18 +52,8 @@
       text-align: center;
     }
 
-    .auth-header h1 {
-      margin: 0 0 6px;
-      font-size: 1.45rem;
-      letter-spacing: -0.02em;
-    }
-
-    .auth-header p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 0.88rem;
-    }
-
+    .auth-header h1 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -0.02em; }
+    .auth-header p { margin: 0; color: #cbd5e1; font-size: 0.88rem; }
     .auth-body { padding: 24px; }
 
     .auth-tabs {
@@ -95,14 +84,7 @@
     }
 
     .auth-form { display: grid; gap: 12px; }
-
-    .auth-links {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-      font-size: 0.84rem;
-    }
+    .auth-links { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.84rem; }
 
     .link-btn {
       background: none;
@@ -112,16 +94,9 @@
       font-weight: 600;
       text-decoration: underline;
     }
-
     .link-btn:hover { background: none; transform: none; color: var(--primary-hover); }
 
-    .auth-msg {
-      margin-top: 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      min-height: 20px;
-    }
-
+    .auth-msg { margin-top: 12px; font-size: 0.86rem; font-weight: 600; min-height: 20px; }
     .auth-msg.error { color: var(--danger); }
     .auth-msg.success { color: var(--credit); }
 
@@ -138,7 +113,6 @@
 
     .hidden { display: none !important; }
 
-    /* Main App */
     .container {
       max-width: 1180px;
       margin: 0 auto;
@@ -146,51 +120,34 @@
       border-radius: 18px;
       box-shadow: var(--shadow);
       border: 1px solid rgba(255, 255, 255, 0.8);
-      overflow: hidden;
+      overflow: visible;
     }
 
     .hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
       color: #fff;
-      padding: 26px 28px;
+      padding: 22px 28px;
+      border-radius: 18px 18px 0 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .hero-title-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .hero h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
-
-    .by-tag {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      letter-spacing: 0.01em;
-    }
-
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .hero-title-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .hero h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+    .by-tag { font-size: 0.88rem; font-weight: 500; color: #cbd5e1; letter-spacing: 0.01em; }
+    .header-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .account-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(8px);
-      padding: 10px 12px;
+      padding: 8px 10px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
@@ -200,29 +157,54 @@
       color: var(--text);
       border: none;
       border-radius: 8px;
-      padding: 9px 12px;
+      padding: 8px 11px;
       font-weight: 600;
-      min-width: 240px;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
-    .user-pill {
+    #bankSelect { min-width: 155px; }
+    #holderAccountSelect { min-width: 210px; }
+
+    .avatar-menu { position: relative; display: inline-flex; align-items: center; }
+
+    .avatar-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      padding: 0;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      color: #e2e8f0;
+      justify-content: center;
+      background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
     }
+    .avatar-btn:hover { background: linear-gradient(135deg, #93c5fd 0%, #3b82f6 100%); transform: scale(1.04); }
 
-    .sync-status {
-      font-size: 0.76rem;
-      color: #93c5fd;
-      font-weight: 600;
+    .avatar-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      min-width: 240px;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.22);
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 60;
     }
+    .avatar-menu.open .avatar-popover { display: flex; }
+
+    .avatar-pop-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .avatar-pop-email { font-size: 0.9rem; font-weight: 700; color: var(--text); word-break: break-all; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 
     .content { padding: 24px 28px 30px; }
 
@@ -244,12 +226,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
     }
 
     .entry-form {
@@ -288,18 +264,13 @@
       font-weight: 600;
       white-space: nowrap;
     }
-
     button:hover { background: var(--primary-hover); transform: translateY(-1px); }
 
-    button.light { background: rgba(255, 255, 255, 0.95); color: #0f172a; border-color: transparent; }
+    button.light { background: rgba(255, 255, 255, 0.95); color: #0f172a; border-color: transparent; padding: 8px 12px; font-size: 0.86rem; }
     button.light:hover { background: #fff; }
 
-    button.ghost-light {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-    button.ghost-light:hover { background: rgba(255, 255, 255, 0.24); transform: none; }
+    button.ghost-light { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.3); padding: 8px 12px; font-size: 0.86rem; }
+    button.ghost-light:hover { background: rgba(255, 255, 255, 0.26); transform: none; }
 
     button.secondary { background: #fff; color: var(--text); border-color: var(--border); }
     button.secondary:hover { background: #f1f5f9; transform: none; }
@@ -339,55 +310,24 @@
     }
     .row-menu.open .menu-dropdown { display: flex; }
 
-    .menu-item {
-      background: transparent;
-      border: none;
-      color: var(--text);
-      text-align: left;
-      padding: 7px 10px;
-      border-radius: 7px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
+    .menu-item { background: transparent; border: none; color: var(--text); text-align: left; padding: 7px 10px; border-radius: 7px; font-size: 0.85rem; font-weight: 600; }
     .menu-item:hover { background: #f1f5f9; transform: none; }
     .menu-item.del { color: var(--danger); }
     .menu-item.del:hover { background: #fef2f2; }
 
-    .summary {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .stat {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      background: #fff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-    }
-
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: #fff; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03); }
     .stat.debit-card { border-left: 4px solid var(--debit); }
     .stat.credit-card { border-left: 4px solid var(--credit); }
     .stat.balance-card { border-left: 4px solid var(--primary); background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%); }
     .stat.opening-card { border-left: 4px solid #64748b; }
-
     .stat .label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
     .stat .value { font-size: 1.4rem; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
 
     .debit { color: var(--debit); }
     .credit { color: var(--credit); }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
     .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .filter-pill {
@@ -402,21 +342,10 @@
       font-weight: 600;
       color: var(--muted);
     }
-
     .filter-pill select { border: none; background: transparent; padding: 4px 6px; font-weight: 700; color: var(--text); cursor: pointer; }
 
     .fy-section { border: 1px solid var(--border); border-radius: 14px; overflow: visible; margin-bottom: 22px; background: #fff; }
-
-    .fy-header {
-      background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 100%);
-      padding: 12px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      border-radius: 13px 13px 0 0;
-    }
-
+    .fy-header { background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 100%); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); border-radius: 13px 13px 0 0; }
     .fy-badge { background: var(--primary); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
 
     .table-wrap { overflow-x: auto; overflow-y: visible; }
@@ -427,78 +356,30 @@
     tfoot tr.fy-total-row { background: #f8fafc; font-weight: 700; border-top: 2px solid #cbd5e1; }
     tfoot tr.fy-total-row td { border-bottom: none; padding: 12px 14px; }
 
-    th {
-      background: #f8fafc;
-      color: #334155;
-      text-align: left;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
+    th { background: #f8fafc; color: #334155; text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; white-space: nowrap; }
     td.date-col { white-space: nowrap; font-variant-numeric: tabular-nums; }
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     td.chq { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; color: #475569; }
 
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      border: 2px dashed var(--border);
-      border-radius: 14px;
-      background: var(--surface-soft);
-    }
-
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); border: 2px dashed var(--border); border-radius: 14px; background: var(--surface-soft); }
     .error { color: var(--danger); font-size: 0.86rem; font-weight: 600; margin-top: 8px; min-height: 20px; }
+    .status-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; min-height: 18px; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 80; }
     .modal-backdrop.open { display: flex; }
 
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 460px;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-      max-height: 92vh;
-      overflow-y: auto;
-    }
+    .modal { background: #fff; width: 100%; max-width: 480px; border-radius: 16px; padding: 22px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); max-height: 92vh; overflow-y: auto; }
     .modal h2 { margin: 0 0 14px; font-size: 1.2rem; }
     .modal-grid { display: grid; gap: 12px; margin-bottom: 18px; }
     .modal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .modal-actions.split { justify-content: space-between; }
 
-    .file-label {
-      display: inline-block;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
+    .file-label { display: inline-block; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border); background: #fff; color: var(--text); font-weight: 600; font-size: 0.92rem; cursor: pointer; }
     .file-label:hover { background: #f1f5f9; }
 
     @media (max-width: 960px) { .entry-form { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) {
-      .content, .hero { padding: 18px; }
-      .entry-form { grid-template-columns: 1fr; }
-      .modal-grid-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 600px) { .content, .hero { padding: 18px; } .entry-form { grid-template-columns: 1fr; } .modal-grid-2 { grid-template-columns: 1fr; } }
 
     @media print {
       body { background: #fff; padding: 0; }
@@ -510,7 +391,6 @@
   </style>
 </head>
 <body>
-  <!-- Login / Sign Up / Reset Password Gate -->
   <section class="auth-shell" id="authShell">
     <div class="auth-header">
       <h1>Bank Transaction Ledger</h1>
@@ -521,7 +401,6 @@
         <button type="button" class="auth-tab active" id="tabLogin">Log In</button>
         <button type="button" class="auth-tab" id="tabSignup">Sign Up</button>
       </div>
-
       <form class="auth-form" id="authForm">
         <div class="field">
           <label for="authEmail">Email Address</label>
@@ -533,21 +412,15 @@
         </div>
         <button type="submit" id="authSubmitBtn">Log In</button>
       </form>
-
       <div class="auth-links">
         <button type="button" class="link-btn" id="resetPasswordBtn">Forgot Password?</button>
         <button type="button" class="link-btn hidden" id="backToLoginBtn">Back to Log In</button>
       </div>
-
       <div class="auth-msg" id="authMsg" role="status"></div>
-
-      <div class="auth-note" id="authModeNote">
-        Uses Firebase Email/Password authentication and Cloud Firestore per-user sync.
-      </div>
+      <div class="auth-note" id="authModeNote">Uses Firebase Email/Password authentication and Cloud Firestore per-user sync.</div>
     </div>
   </section>
 
-  <!-- Main Ledger App -->
   <div class="container hidden" id="appShell">
     <header class="hero">
       <div class="hero-title-row">
@@ -556,60 +429,23 @@
       </div>
       <div class="header-controls no-print">
         <div class="account-bar">
-          <select id="accountSelect" aria-label="Select Bank Account"></select>
+          <select id="bankSelect" aria-label="Select Bank Name"></select>
+          <select id="holderAccountSelect" aria-label="Select Account Holder"></select>
+          <button type="button" class="ghost-light" id="editAccountBtn">Edit Account</button>
           <button type="button" class="light" id="newAccountBtn">+ Add Bank Account</button>
         </div>
-        <div class="user-pill">
-          <span id="userEmailLabel">User</span>
-          <span class="sync-status" id="syncStatus">Ready</span>
-          <button type="button" class="ghost-light" id="logoutBtn" style="padding: 5px 10px; font-size: 0.8rem;">Log Out</button>
+        <div class="avatar-menu" id="avatarMenu">
+          <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Account profile" aria-expanded="false">U</button>
+          <div class="avatar-popover" role="menu">
+            <div class="avatar-pop-label">Signed in as</div>
+            <div class="avatar-pop-email" id="userEmailLabel">User</div>
+            <button type="button" class="danger-outline" id="logoutBtn" style="width: 100%;">Log Out</button>
+          </div>
         </div>
       </div>
     </header>
 
     <main class="content">
-      <!-- Active Account Details -->
-      <section class="panel">
-        <div class="panel-title">
-          <span>Active Bank Account Details</span>
-          <button type="button" class="danger-outline no-print" id="deleteAccountBtn" style="padding: 5px 10px; font-size: 0.78rem;">Delete Account</button>
-        </div>
-        <div class="meta-grid">
-          <div class="field">
-            <label for="holderName">Account Holder Name</label>
-            <input type="text" id="holderName" placeholder="e.g., Naitik Jain" />
-          </div>
-          <div class="field">
-            <label for="accountType">Account Type</label>
-            <select id="accountType">
-              <option value="Savings Account">Savings Account</option>
-              <option value="Current Account">Current Account</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="bankName">Bank Name</label>
-            <input type="text" id="bankName" placeholder="e.g., HDFC Bank" />
-          </div>
-          <div class="field">
-            <label for="branchName">Branch Name</label>
-            <input type="text" id="branchName" placeholder="e.g., Navrangpura Branch" />
-          </div>
-          <div class="field">
-            <label for="ifscCode">IFSC Code</label>
-            <input type="text" id="ifscCode" class="uppercase" maxlength="11" placeholder="e.g., HDFC0001234" />
-          </div>
-          <div class="field">
-            <label for="accountNo">Account No.</label>
-            <input type="text" id="accountNo" placeholder="e.g., XXXX-1234" />
-          </div>
-          <div class="field">
-            <label for="openingBalance">Opening Balance</label>
-            <input type="number" id="openingBalance" step="0.01" value="0.00" />
-          </div>
-        </div>
-      </section>
-
-      <!-- Add Transaction Form -->
       <section class="panel no-print">
         <div class="panel-title"><span>Record New Transaction</span></div>
         <form class="entry-form" id="txForm">
@@ -633,39 +469,23 @@
             <label for="credit">Credit</label>
             <input type="number" id="credit" step="0.01" min="0" placeholder="0.00" />
           </div>
-          <button type="submit">Add Transaction</button>
+          <button type="submit" id="addTxBtn">Add Transaction</button>
         </form>
         <div class="error" id="formError" role="alert"></div>
       </section>
 
-      <!-- Overall / Selected-Year Summary -->
       <section class="summary">
-        <div class="stat opening-card">
-          <div class="label">Opening Balance</div>
-          <div class="value" id="statOpening">0.00</div>
-        </div>
-        <div class="stat debit-card">
-          <div class="label">Total Debit</div>
-          <div class="value debit" id="statDebit">0.00</div>
-        </div>
-        <div class="stat credit-card">
-          <div class="label">Total Credit</div>
-          <div class="value credit" id="statCredit">0.00</div>
-        </div>
-        <div class="stat balance-card">
-          <div class="label">Closing Balance</div>
-          <div class="value" id="statBalance">0.00</div>
-        </div>
+        <div class="stat opening-card"><div class="label">Opening Balance</div><div class="value" id="statOpening">0.00</div></div>
+        <div class="stat debit-card"><div class="label">Total Debit</div><div class="value debit" id="statDebit">0.00</div></div>
+        <div class="stat credit-card"><div class="label">Total Credit</div><div class="value credit" id="statCredit">0.00</div></div>
+        <div class="stat balance-card"><div class="label">Closing Balance</div><div class="value" id="statBalance">0.00</div></div>
       </section>
 
-      <!-- Toolbar -->
       <div class="toolbar no-print">
         <div class="toolbar-group">
           <div class="filter-pill">
             <span>Financial Year:</span>
-            <select id="fyFilter">
-              <option value="ALL">All Years</option>
-            </select>
+            <select id="fyFilter"><option value="ALL">All Years</option></select>
           </div>
           <div class="filter-pill">
             <span>Show:</span>
@@ -679,17 +499,48 @@
         <div class="toolbar-group">
           <button type="button" class="secondary" id="exportCsvBtn">Export CSV</button>
           <label class="file-label">
-            Import CSV
-            <input type="file" id="importCsvInput" accept=".csv,text/csv" hidden />
+            Import Statement
+            <input type="file" id="importStatementInput" accept=".csv,.xlsx,.xls,.pdf,text/csv" hidden />
           </label>
           <button type="button" class="secondary" id="printBtn">Print Statement</button>
           <button type="button" class="danger-outline" id="clearTxBtn">Clear Transactions</button>
         </div>
       </div>
 
-      <!-- Financial Year-wise Ledger Container -->
+      <div class="status-note no-print" id="importStatus" role="status"></div>
       <div id="fyContainer"></div>
     </main>
+  </div>
+
+  <!-- Edit Account Modal -->
+  <div class="modal-backdrop" id="editAccountModal" role="dialog" aria-modal="true" aria-labelledby="editAccTitle">
+    <div class="modal">
+      <h2 id="editAccTitle">Edit Bank Account Details</h2>
+      <form id="editAccountForm">
+        <div class="modal-grid">
+          <div class="field"><label for="eaHolderName">Account Holder Name</label><input type="text" id="eaHolderName" required /></div>
+          <div class="modal-grid-2">
+            <div class="field"><label for="eaAccountType">Account Type</label><select id="eaAccountType" required><option value="Savings Account">Savings Account</option><option value="Current Account">Current Account</option></select></div>
+            <div class="field"><label for="eaBankName">Bank Name</label><input type="text" id="eaBankName" required /></div>
+          </div>
+          <div class="modal-grid-2">
+            <div class="field"><label for="eaBranchName">Branch Name</label><input type="text" id="eaBranchName" /></div>
+            <div class="field"><label for="eaIfscCode">IFSC Code</label><input type="text" id="eaIfscCode" class="uppercase" maxlength="11" /></div>
+          </div>
+          <div class="modal-grid-2">
+            <div class="field"><label for="eaAccountNo">Account No.</label><input type="text" id="eaAccountNo" /></div>
+            <div class="field"><label for="eaOpening">Opening Balance</label><input type="number" id="eaOpening" step="0.01" value="0.00" /></div>
+          </div>
+        </div>
+        <div class="modal-actions split">
+          <button type="button" class="danger-outline" id="deleteAccountBtn">Delete Account</button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="secondary" id="cancelEditAccBtn">Cancel</button>
+            <button type="submit">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Edit Transaction Modal -->
@@ -699,28 +550,13 @@
       <form id="editTxForm">
         <div class="modal-grid">
           <div class="modal-grid-2">
-            <div class="field">
-              <label for="eTxDate">Transaction Date</label>
-              <input type="date" id="eTxDate" required />
-            </div>
-            <div class="field">
-              <label for="eChqNo">Chq No</label>
-              <input type="text" id="eChqNo" placeholder="104521 / UPI" />
-            </div>
+            <div class="field"><label for="eTxDate">Transaction Date</label><input type="date" id="eTxDate" required /></div>
+            <div class="field"><label for="eChqNo">Chq No</label><input type="text" id="eChqNo" /></div>
           </div>
-          <div class="field">
-            <label for="eParticulars">Particulars</label>
-            <input type="text" id="eParticulars" required />
-          </div>
+          <div class="field"><label for="eParticulars">Particulars</label><input type="text" id="eParticulars" required /></div>
           <div class="modal-grid-2">
-            <div class="field">
-              <label for="eDebit">Debit</label>
-              <input type="number" id="eDebit" step="0.01" min="0" placeholder="0.00" />
-            </div>
-            <div class="field">
-              <label for="eCredit">Credit</label>
-              <input type="number" id="eCredit" step="0.01" min="0" placeholder="0.00" />
-            </div>
+            <div class="field"><label for="eDebit">Debit</label><input type="number" id="eDebit" step="0.01" min="0" /></div>
+            <div class="field"><label for="eCredit">Credit</label><input type="number" id="eCredit" step="0.01" min="0" /></div>
           </div>
         </div>
         <div class="error" id="editTxError" role="alert"></div>
@@ -738,36 +574,18 @@
       <h2 id="modalTitle">Add New Bank Account</h2>
       <form id="newAccountForm">
         <div class="modal-grid">
-          <div class="field">
-            <label for="mHolderName">Account Holder Name</label>
-            <input type="text" id="mHolderName" placeholder="e.g., Naitik Jain" required />
+          <div class="field"><label for="mHolderName">Account Holder Name</label><input type="text" id="mHolderName" required /></div>
+          <div class="modal-grid-2">
+            <div class="field"><label for="mAccountType">Account Type</label><select id="mAccountType" required><option value="Savings Account">Savings Account</option><option value="Current Account">Current Account</option></select></div>
+            <div class="field"><label for="mBankName">Bank Name</label><input type="text" id="mBankName" required /></div>
           </div>
-          <div class="field">
-            <label for="mAccountType">Account Type</label>
-            <select id="mAccountType" required>
-              <option value="Savings Account">Savings Account</option>
-              <option value="Current Account">Current Account</option>
-            </select>
+          <div class="modal-grid-2">
+            <div class="field"><label for="mBranchName">Branch Name</label><input type="text" id="mBranchName" /></div>
+            <div class="field"><label for="mIfscCode">IFSC Code</label><input type="text" id="mIfscCode" class="uppercase" maxlength="11" /></div>
           </div>
-          <div class="field">
-            <label for="mBankName">Bank Name</label>
-            <input type="text" id="mBankName" placeholder="e.g., ICICI Bank" required />
-          </div>
-          <div class="field">
-            <label for="mBranchName">Branch Name</label>
-            <input type="text" id="mBranchName" placeholder="e.g., CG Road Branch" />
-          </div>
-          <div class="field">
-            <label for="mIfscCode">IFSC Code</label>
-            <input type="text" id="mIfscCode" class="uppercase" maxlength="11" placeholder="e.g., ICIC0000123" />
-          </div>
-          <div class="field">
-            <label for="mAccountNo">Account Number</label>
-            <input type="text" id="mAccountNo" placeholder="e.g., XXXX-5678" />
-          </div>
-          <div class="field">
-            <label for="mOpening">Opening Balance</label>
-            <input type="number" id="mOpening" step="0.01" value="0.00" />
+          <div class="modal-grid-2">
+            <div class="field"><label for="mAccountNo">Account Number</label><input type="text" id="mAccountNo" /></div>
+            <div class="field"><label for="mOpening">Opening Balance</label><input type="number" id="mOpening" step="0.01" value="0.00" /></div>
           </div>
         </div>
         <div class="modal-actions">
@@ -778,22 +596,15 @@
     </div>
   </div>
 
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      sendPasswordResetEmail,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs";
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyB33UjPmgG4GbY1WRposBHkUyfQnz27YiI",
@@ -802,13 +613,10 @@
       storageBucket: "bank-transaction-ledger-f5703.firebasestorage.app",
       messagingSenderId: "380205762080",
       appId: "1:380205762080:web:3ec7ec525b7d23356d5e45"
-    }; //[cite: 6]
+    };
 
     const hasFirebaseConfig = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
-    let auth = null;
-    let db = null;
-    let currentUser = null;
-
+    let auth = null, db = null, currentUser = null;
     if (hasFirebaseConfig) {
       const fbApp = initializeApp(FIREBASE_CONFIG);
       auth = getAuth(fbApp);
@@ -819,106 +627,57 @@
     const LOCAL_SESSION_KEY = "bank_ledger_local_session_v3";
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-    let authMode = "login";
-    let editingTxId = null;
-
-    let appState = {
-      activeAccountId: null,
-      accounts: []
-    };
+    let authMode = "login", editingTxId = null;
+    let appState = { activeAccountId: null, accounts: [] };
 
     const els = {
-      authShell: document.getElementById("authShell"),
-      appShell: document.getElementById("appShell"),
-      tabLogin: document.getElementById("tabLogin"),
-      tabSignup: document.getElementById("tabSignup"),
-      authForm: document.getElementById("authForm"),
-      authEmail: document.getElementById("authEmail"),
-      passwordField: document.getElementById("passwordField"),
-      authPassword: document.getElementById("authPassword"),
-      authSubmitBtn: document.getElementById("authSubmitBtn"),
-      resetPasswordBtn: document.getElementById("resetPasswordBtn"),
-      backToLoginBtn: document.getElementById("backToLoginBtn"),
-      authMsg: document.getElementById("authMsg"),
-      authModeNote: document.getElementById("authModeNote"),
-      userEmailLabel: document.getElementById("userEmailLabel"),
-      syncStatus: document.getElementById("syncStatus"),
-      logoutBtn: document.getElementById("logoutBtn"),
-      accountSelect: document.getElementById("accountSelect"),
-      newAccountBtn: document.getElementById("newAccountBtn"),
-      deleteAccountBtn: document.getElementById("deleteAccountBtn"),
-      holderName: document.getElementById("holderName"),
-      accountType: document.getElementById("accountType"),
-      bankName: document.getElementById("bankName"),
-      branchName: document.getElementById("branchName"),
-      ifscCode: document.getElementById("ifscCode"),
-      accountNo: document.getElementById("accountNo"),
-      openingBalance: document.getElementById("openingBalance"),
-      txForm: document.getElementById("txForm"),
-      txDate: document.getElementById("txDate"),
-      chqNo: document.getElementById("chqNo"),
-      particulars: document.getElementById("particulars"),
-      debit: document.getElementById("debit"),
-      credit: document.getElementById("credit"),
-      formError: document.getElementById("formError"),
-      statOpening: document.getElementById("statOpening"),
-      statDebit: document.getElementById("statDebit"),
-      statCredit: document.getElementById("statCredit"),
-      statBalance: document.getElementById("statBalance"),
-      fyFilter: document.getElementById("fyFilter"),
-      typeFilter: document.getElementById("typeFilter"),
-      fyContainer: document.getElementById("fyContainer"),
-      exportCsvBtn: document.getElementById("exportCsvBtn"),
-      importCsvInput: document.getElementById("importCsvInput"),
-      printBtn: document.getElementById("printBtn"),
-      clearTxBtn: document.getElementById("clearTxBtn"),
-      editTxModal: document.getElementById("editTxModal"),
-      editTxForm: document.getElementById("editTxForm"),
-      eTxDate: document.getElementById("eTxDate"),
-      eChqNo: document.getElementById("eChqNo"),
-      eParticulars: document.getElementById("eParticulars"),
-      eDebit: document.getElementById("eDebit"),
-      eCredit: document.getElementById("eCredit"),
-      editTxError: document.getElementById("editTxError"),
-      cancelEditTxBtn: document.getElementById("cancelEditTxBtn"),
-      accountModal: document.getElementById("accountModal"),
-      newAccountForm: document.getElementById("newAccountForm"),
-      mHolderName: document.getElementById("mHolderName"),
-      mAccountType: document.getElementById("mAccountType"),
-      mBankName: document.getElementById("mBankName"),
-      mBranchName: document.getElementById("mBranchName"),
-      mIfscCode: document.getElementById("mIfscCode"),
-      mAccountNo: document.getElementById("mAccountNo"),
-      mOpening: document.getElementById("mOpening"),
+      authShell: document.getElementById("authShell"), appShell: document.getElementById("appShell"),
+      tabLogin: document.getElementById("tabLogin"), tabSignup: document.getElementById("tabSignup"),
+      authForm: document.getElementById("authForm"), authEmail: document.getElementById("authEmail"),
+      passwordField: document.getElementById("passwordField"), authPassword: document.getElementById("authPassword"),
+      authSubmitBtn: document.getElementById("authSubmitBtn"), resetPasswordBtn: document.getElementById("resetPasswordBtn"),
+      backToLoginBtn: document.getElementById("backToLoginBtn"), authMsg: document.getElementById("authMsg"),
+      userEmailLabel: document.getElementById("userEmailLabel"), avatarMenu: document.getElementById("avatarMenu"),
+      avatarBtn: document.getElementById("avatarBtn"), logoutBtn: document.getElementById("logoutBtn"),
+      bankSelect: document.getElementById("bankSelect"), holderAccountSelect: document.getElementById("holderAccountSelect"),
+      editAccountBtn: document.getElementById("editAccountBtn"), newAccountBtn: document.getElementById("newAccountBtn"),
+      deleteAccountBtn: document.getElementById("deleteAccountBtn"), txForm: document.getElementById("txForm"),
+      txDate: document.getElementById("txDate"), chqNo: document.getElementById("chqNo"),
+      particulars: document.getElementById("particulars"), debit: document.getElementById("debit"),
+      credit: document.getElementById("credit"), formError: document.getElementById("formError"),
+      statOpening: document.getElementById("statOpening"), statDebit: document.getElementById("statDebit"),
+      statCredit: document.getElementById("statCredit"), statBalance: document.getElementById("statBalance"),
+      fyFilter: document.getElementById("fyFilter"), typeFilter: document.getElementById("typeFilter"),
+      fyContainer: document.getElementById("fyContainer"), exportCsvBtn: document.getElementById("exportCsvBtn"),
+      importStatementInput: document.getElementById("importStatementInput"), importStatus: document.getElementById("importStatus"),
+      printBtn: document.getElementById("printBtn"), clearTxBtn: document.getElementById("clearTxBtn"),
+      editAccountModal: document.getElementById("editAccountModal"), editAccountForm: document.getElementById("editAccountForm"),
+      eaHolderName: document.getElementById("eaHolderName"), eaAccountType: document.getElementById("eaAccountType"),
+      eaBankName: document.getElementById("eaBankName"), eaBranchName: document.getElementById("eaBranchName"),
+      eaIfscCode: document.getElementById("eaIfscCode"), eaAccountNo: document.getElementById("eaAccountNo"),
+      eaOpening: document.getElementById("eaOpening"), cancelEditAccBtn: document.getElementById("cancelEditAccBtn"),
+      editTxModal: document.getElementById("editTxModal"), editTxForm: document.getElementById("editTxForm"),
+      eTxDate: document.getElementById("eTxDate"), eChqNo: document.getElementById("eChqNo"),
+      eParticulars: document.getElementById("eParticulars"), eDebit: document.getElementById("eDebit"),
+      eCredit: document.getElementById("eCredit"), editTxError: document.getElementById("editTxError"),
+      cancelEditTxBtn: document.getElementById("cancelEditTxBtn"), accountModal: document.getElementById("accountModal"),
+      newAccountForm: document.getElementById("newAccountForm"), mHolderName: document.getElementById("mHolderName"),
+      mAccountType: document.getElementById("mAccountType"), mBankName: document.getElementById("mBankName"),
+      mBranchName: document.getElementById("mBranchName"), mIfscCode: document.getElementById("mIfscCode"),
+      mAccountNo: document.getElementById("mAccountNo"), mOpening: document.getElementById("mOpening"),
       cancelModalBtn: document.getElementById("cancelModalBtn")
     };
 
-    function round2(n) {
-      return Math.round((Number(n) || 0) * 100) / 100;
-    }
-
-    function fmt(n) {
-      return round2(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
+    function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+    function parseAmount(raw) { return round2(String(raw ?? "").replace(/[₹,\s]/g, "")); }
+    function fmt(n) { return round2(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     function formatDateDDMMMYY(dateStr) {
       const [y, m, d] = String(dateStr || "").split("-").map(Number);
       if (!y || !m || !d) return dateStr || "";
       return `${String(d).padStart(2, "0")}-${MONTHS[m - 1] || ""}-${String(y % 100).padStart(2, "0")}`;
     }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function uid(prefix = "acc") {
-      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-    }
-
+    function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function uid(prefix = "acc") { return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`; }
     function getFinancialYear(dateStr) {
       const [y, m] = dateStr.split("-").map(Number);
       if (!y || !m) return "Unknown FY";
@@ -928,26 +687,11 @@
 
     function createDefaultState() {
       const id = uid("acc");
-      return {
-        activeAccountId: id,
-        accounts: [{
-          id,
-          holderName: "",
-          accountType: "Savings Account",
-          bankName: "Primary Bank",
-          branchName: "",
-          ifscCode: "",
-          accountNo: "",
-          openingBalance: 0,
-          transactions: []
-        }]
-      };
+      return { activeAccountId: id, accounts: [{ id, holderName: "", accountType: "Savings Account", bankName: "Primary Bank", branchName: "", ifscCode: "", accountNo: "", openingBalance: 0, transactions: [] }] };
     }
 
     function normalizeState(raw) {
-      if (!raw || !Array.isArray(raw.accounts) || raw.accounts.length === 0) {
-        return createDefaultState();
-      }
+      if (!raw || !Array.isArray(raw.accounts) || raw.accounts.length === 0) return createDefaultState();
       const accounts = raw.accounts.map((acc) => ({
         id: acc.id || uid("acc"),
         holderName: acc.holderName || "",
@@ -958,40 +702,24 @@
         accountNo: acc.accountNo || "",
         openingBalance: round2(acc.openingBalance || 0),
         transactions: (acc.transactions || []).map((tx) => ({
-          id: tx.id || uid("tx"),
-          date: tx.date,
-          chqNo: tx.chqNo || "",
-          particulars: tx.particulars || "",
-          debit: round2(tx.debit),
-          credit: round2(tx.credit)
+          id: tx.id || uid("tx"), date: tx.date, chqNo: tx.chqNo || "", particulars: tx.particulars || "", debit: round2(tx.debit), credit: round2(tx.credit)
         }))
       }));
-      const activeAccountId = accounts.some((a) => a.id === raw.activeAccountId)
-        ? raw.activeAccountId
-        : accounts[0].id;
+      const activeAccountId = accounts.some((a) => a.id === raw.activeAccountId) ? raw.activeAccountId : accounts[0].id;
       return { activeAccountId, accounts };
     }
 
-    function getActiveAccount() {
-      return appState.accounts.find((a) => a.id === appState.activeAccountId) || appState.accounts[0];
-    }
-
-    function setAuthMessage(msg, type = "") {
-      els.authMsg.textContent = msg;
-      els.authMsg.className = `auth-msg ${type}`;
-    }
-
+    function getActiveAccount() { return appState.accounts.find((a) => a.id === appState.activeAccountId) || appState.accounts[0]; }
+    function setAuthMessage(msg, type = "") { els.authMsg.textContent = msg; els.authMsg.className = `auth-msg ${type}`; }
     function setAuthMode(mode) {
-      authMode = mode;
-      setAuthMessage("");
+      authMode = mode; setAuthMessage("");
       els.tabLogin.classList.toggle("active", mode === "login");
       els.tabSignup.classList.toggle("active", mode === "signup");
       els.passwordField.classList.toggle("hidden", mode === "reset");
       els.authPassword.required = mode !== "reset";
       els.backToLoginBtn.classList.toggle("hidden", mode !== "reset");
       els.resetPasswordBtn.classList.toggle("hidden", mode === "reset");
-      els.authSubmitBtn.textContent =
-        mode === "signup" ? "Create Account" : mode === "reset" ? "Send Reset Link" : "Log In";
+      els.authSubmitBtn.textContent = mode === "signup" ? "Create Account" : mode === "reset" ? "Send Reset Link" : "Log In";
     }
 
     els.tabLogin.addEventListener("click", () => setAuthMode("login"));
@@ -1002,591 +730,389 @@
     async function persistState() {
       const storageKey = currentUser ? `${LOCAL_STATE_KEY}_${currentUser.uid}` : LOCAL_STATE_KEY;
       localStorage.setItem(storageKey, JSON.stringify(appState));
-
       if (hasFirebaseConfig && db && currentUser && !currentUser.isLocal) {
-        els.syncStatus.textContent = "Syncing...";
-        try {
-          await setDoc(
-            doc(db, "bankLedgers", currentUser.uid),
-            { ...appState, updatedAt: new Date().toISOString() },
-            { merge: true }
-          );
-          els.syncStatus.textContent = "Synced";
-        } catch (_) {
-          els.syncStatus.textContent = "Offline / Local";
-        }
-      } else {
-        els.syncStatus.textContent = "Local";
+        try { await setDoc(doc(db, "bankLedgers", currentUser.uid), { ...appState, updatedAt: new Date().toISOString() }, { merge: true }); } catch (_) {}
       }
     }
 
     async function loadUserLedger(user) {
       const localKey = `${LOCAL_STATE_KEY}_${user.uid}`;
       let localData = null;
-      try {
-        const raw = localStorage.getItem(localKey);
-        if (raw) localData = normalizeState(JSON.parse(raw));
-      } catch (_) {}
-
+      try { const raw = localStorage.getItem(localKey); if (raw) localData = normalizeState(JSON.parse(raw)); } catch (_) {}
       if (hasFirebaseConfig && db && !user.isLocal) {
-        els.syncStatus.textContent = "Loading...";
         try {
           const snap = await getDoc(doc(db, "bankLedgers", user.uid));
-          if (snap.exists()) {
-            appState = normalizeState(snap.data());
-            localStorage.setItem(localKey, JSON.stringify(appState));
-            els.syncStatus.textContent = "Synced";
-            return;
-          }
-        } catch (_) {
-          els.syncStatus.textContent = "Local";
-        }
+          if (snap.exists()) { appState = normalizeState(snap.data()); localStorage.setItem(localKey, JSON.stringify(appState)); return; }
+        } catch (_) {}
       }
-
       appState = localData || createDefaultState();
     }
 
     function showApp(user) {
       currentUser = user;
-      els.userEmailLabel.textContent = user.email || "User";
+      const email = user.email || "User";
+      els.userEmailLabel.textContent = email;
+      els.avatarBtn.textContent = email.trim().charAt(0).toUpperCase() || "U";
       els.authShell.classList.add("hidden");
       els.appShell.classList.remove("hidden");
-      if (!els.txDate.value) {
-        els.txDate.value = new Date().toISOString().slice(0, 10);
-      }
+      if (!els.txDate.value) els.txDate.value = new Date().toISOString().slice(0, 10);
       render();
     }
 
-    function showAuth() {
-      currentUser = null;
-      els.appShell.classList.add("hidden");
-      els.authShell.classList.remove("hidden");
-    }
+    function showAuth() { currentUser = null; els.avatarMenu.classList.remove("open"); els.appShell.classList.add("hidden"); els.authShell.classList.remove("hidden"); }
 
     els.authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = els.authEmail.value.trim();
-      const password = els.authPassword.value;
+      const email = els.authEmail.value.trim(), password = els.authPassword.value;
       setAuthMessage("");
-
       if (authMode === "reset") {
-        try {
-          await sendPasswordResetEmail(auth, email);
-          setAuthMessage("Password reset link sent to your email.", "success");
-        } catch (err) {
-          setAuthMessage(err.message || "Could not send reset email.", "error");
-        }
+        try { await sendPasswordResetEmail(auth, email); setAuthMessage("Password reset link sent to your email.", "success"); }
+        catch (err) { setAuthMessage(err.message || "Could not send reset email.", "error"); }
         return;
       }
-
       try {
-        if (authMode === "signup") {
-          await createUserWithEmailAndPassword(auth, email, password);
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
-      } catch (err) {
-        setAuthMessage(err.message || "Authentication failed.", "error");
-      }
+        if (authMode === "signup") await createUserWithEmailAndPassword(auth, email, password);
+        else await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) { setAuthMessage(err.message || "Authentication failed.", "error"); }
     });
 
+    els.avatarBtn.addEventListener("click", (e) => { e.stopPropagation(); els.avatarBtn.setAttribute("aria-expanded", String(els.avatarMenu.classList.toggle("open"))); });
     els.logoutBtn.addEventListener("click", async () => {
-      if (hasFirebaseConfig && auth && currentUser && !currentUser.isLocal) {
-        await signOut(auth);
-      } else {
-        localStorage.removeItem(LOCAL_SESSION_KEY);
-        showAuth();
-      }
+      if (hasFirebaseConfig && auth && currentUser && !currentUser.isLocal) await signOut(auth);
+      else { localStorage.removeItem(LOCAL_SESSION_KEY); showAuth(); }
     });
 
-    function closeAllRowMenus() {
-      document.querySelectorAll(".row-menu.open").forEach((m) => m.classList.remove("open"));
-    }
+    function closeAllRowMenus() { document.querySelectorAll(".row-menu.open").forEach((m) => m.classList.remove("open")); }
 
-    // Grouped by Account Holder Name, with option text showing Bank Name, Type & Account No. only
-    function renderAccountSelect() {
-      const grouped = new Map();
-      for (const acc of appState.accounts) {
+    function renderAccountSelectors() {
+      const activeAcc = getActiveAccount();
+      const activeBank = (activeAcc.bankName || "").trim() || "Primary Bank";
+      const uniqueBanks = Array.from(new Set(appState.accounts.map((a) => (a.bankName || "").trim() || "Primary Bank")));
+      els.bankSelect.innerHTML = uniqueBanks.map((bank) => `<option value="${escapeHtml(bank)}" ${bank === activeBank ? "selected" : ""}>${escapeHtml(bank)}</option>`).join("");
+      const matchingAccounts = appState.accounts.filter((a) => ((a.bankName || "").trim() || "Primary Bank") === activeBank);
+      els.holderAccountSelect.innerHTML = matchingAccounts.map((acc) => {
         const holder = (acc.holderName || "").trim() || "Unnamed Holder";
-        if (!grouped.has(holder)) grouped.set(holder, []);
-        grouped.get(holder).push(acc);
-      }
-
-      els.accountSelect.innerHTML = Array.from(grouped.entries())
-        .map(([holder, list]) => {
-          const options = list
-            .map((acc) => {
-              const typeShort = acc.accountType === "Current Account" ? "Current" : "Savings";
-              const label = acc.accountNo
-                ? `${acc.bankName} (${typeShort} • ${acc.accountNo})`
-                : `${acc.bankName} (${typeShort})`;
-              return `<option value="${acc.id}" ${acc.id === appState.activeAccountId ? "selected" : ""}>${escapeHtml(label)}</option>`;
-            })
-            .join("");
-          return `<optgroup label="${escapeHtml(holder)}">${options}</optgroup>`;
-        })
-        .join("");
+        const typeShort = acc.accountType === "Current Account" ? "Current" : "Savings";
+        const meta = acc.accountNo ? `${typeShort} • ${acc.accountNo}` : typeShort;
+        return `<option value="${escapeHtml(acc.id)}" ${acc.id === activeAcc.id ? "selected" : ""}>${escapeHtml(holder)} (${escapeHtml(meta)})</option>`;
+      }).join("");
     }
 
     function render(shouldPersist = true) {
       const acc = getActiveAccount();
       if (!acc) return;
-
-      renderAccountSelect();
-      els.holderName.value = acc.holderName || "";
-      els.accountType.value = acc.accountType === "Current Account" ? "Current Account" : "Savings Account";
-      els.bankName.value = acc.bankName || "";
-      els.branchName.value = acc.branchName || "";
-      els.ifscCode.value = acc.ifscCode || "";
-      els.accountNo.value = acc.accountNo || "";
-      els.openingBalance.value = round2(acc.openingBalance).toFixed(2);
-
+      renderAccountSelectors();
       const typeFilter = els.typeFilter.value;
-      const sorted = acc.transactions
-        .map((tx, idx) => ({ ...tx, _idx: idx }))
-        .sort((a, b) => a.date.localeCompare(b.date) || a._idx - b._idx);
+      const sorted = acc.transactions.map((tx, idx) => ({ ...tx, _idx: idx })).sort((a, b) => a.date.localeCompare(b.date) || a._idx - b._idx);
 
-      let running = round2(acc.openingBalance);
-      let totalDebit = 0;
-      let totalCredit = 0;
+      let running = round2(acc.openingBalance), totalDebit = 0, totalCredit = 0;
       const fyGroups = new Map();
 
       for (const tx of sorted) {
-        const fy = getFinancialYear(tx.date);
-        const debit = round2(tx.debit);
-        const credit = round2(tx.credit);
-
-        if (!fyGroups.has(fy)) {
-          fyGroups.set(fy, { fy, opening: running, debit: 0, credit: 0, closing: running, rows: [] });
-        }
-
+        const fy = getFinancialYear(tx.date), debit = round2(tx.debit), credit = round2(tx.credit);
+        if (!fyGroups.has(fy)) fyGroups.set(fy, { fy, opening: running, debit: 0, credit: 0, closing: running, rows: [] });
         running = round2(running - debit + credit);
         totalDebit = round2(totalDebit + debit);
         totalCredit = round2(totalCredit + credit);
-
         const group = fyGroups.get(fy);
         group.debit = round2(group.debit + debit);
         group.credit = round2(group.credit + credit);
         group.closing = running;
-
-        const matchesType =
-          typeFilter === "ALL" ||
-          (typeFilter === "DEBIT" && debit > 0) ||
-          (typeFilter === "CREDIT" && credit > 0);
-
-        if (matchesType) {
-          group.rows.push({
-            id: tx.id,
-            date: tx.date,
-            chqNo: tx.chqNo,
-            particulars: tx.particulars,
-            debit,
-            credit,
-            balance: running
-          });
+        if (typeFilter === "ALL" || (typeFilter === "DEBIT" && debit > 0) || (typeFilter === "CREDIT" && credit > 0)) {
+          group.rows.push({ id: tx.id, date: tx.date, chqNo: tx.chqNo, particulars: tx.particulars, debit, credit, balance: running });
         }
       }
 
       const currentFilter = els.fyFilter.value;
       const fyKeys = Array.from(fyGroups.keys()).sort();
-      els.fyFilter.innerHTML =
-        `<option value="ALL">All Years</option>` +
-        fyKeys.map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("");
+      els.fyFilter.innerHTML = `<option value="ALL">All Years</option>` + fyKeys.map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("");
       els.fyFilter.value = fyKeys.includes(currentFilter) ? currentFilter : "ALL";
-
       const selectedFY = els.fyFilter.value;
 
       if (selectedFY !== "ALL" && fyGroups.has(selectedFY)) {
         const g = fyGroups.get(selectedFY);
-        els.statOpening.textContent = fmt(g.opening);
-        els.statDebit.textContent = fmt(g.debit);
-        els.statCredit.textContent = fmt(g.credit);
-        els.statBalance.textContent = fmt(g.closing);
+        els.statOpening.textContent = fmt(g.opening); els.statDebit.textContent = fmt(g.debit); els.statCredit.textContent = fmt(g.credit); els.statBalance.textContent = fmt(g.closing);
       } else {
-        els.statOpening.textContent = fmt(acc.openingBalance);
-        els.statDebit.textContent = fmt(totalDebit);
-        els.statCredit.textContent = fmt(totalCredit);
-        els.statBalance.textContent = fmt(running);
+        els.statOpening.textContent = fmt(acc.openingBalance); els.statDebit.textContent = fmt(totalDebit); els.statCredit.textContent = fmt(totalCredit); els.statBalance.textContent = fmt(running);
       }
 
-      const visibleGroups = (
-        selectedFY === "ALL"
-          ? Array.from(fyGroups.values())
-          : fyGroups.has(selectedFY)
-            ? [fyGroups.get(selectedFY)]
-            : []
-      ).filter((g) => typeFilter === "ALL" || g.rows.length > 0);
-
+      const visibleGroups = (selectedFY === "ALL" ? Array.from(fyGroups.values()) : fyGroups.has(selectedFY) ? [fyGroups.get(selectedFY)] : []).filter((g) => typeFilter === "ALL" || g.rows.length > 0);
       if (visibleGroups.length === 0) {
-        const msg =
-          acc.transactions.length === 0
-            ? `No transactions recorded for <strong>${escapeHtml(acc.holderName || acc.bankName)}</strong> yet. Use the form above to add your first entry.`
-            : `No ${typeFilter === "DEBIT" ? "debit" : "credit"} entries match the current filter.`;
+        const msg = acc.transactions.length === 0 ? `No transactions recorded for <strong>${escapeHtml(acc.holderName || acc.bankName)}</strong> yet. Use the form above to add your first entry.` : `No ${typeFilter === "DEBIT" ? "debit" : "credit"} entries match the current filter.`;
         els.fyContainer.innerHTML = `<div class="empty-state">${msg}</div>`;
       } else {
-        els.fyContainer.innerHTML = visibleGroups
-          .map((g) => {
-            const rowsHtml = g.rows
-              .map(
-                (r) => `
-                  <tr>
-                    <td class="date-col">${escapeHtml(formatDateDDMMMYY(r.date))}</td>
-                    <td class="chq">${escapeHtml(r.chqNo || "—")}</td>
-                    <td>
-                      <div class="particulars-cell">
-                        <span>${escapeHtml(r.particulars)}</span>
-                        <div class="row-menu">
-                          <button type="button" class="dots-btn" data-toggle-menu aria-label="Transaction options" aria-expanded="false">⋮</button>
-                          <div class="menu-dropdown" role="menu">
-                            <button type="button" class="menu-item" role="menuitem" data-action="edit" data-id="${escapeHtml(r.id)}">Edit</button>
-                            <button type="button" class="menu-item del" role="menuitem" data-action="delete" data-id="${escapeHtml(r.id)}">Delete</button>
-                          </div>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="num debit">${r.debit ? fmt(r.debit) : ""}</td>
-                    <td class="num credit">${r.credit ? fmt(r.credit) : ""}</td>
-                    <td class="num"><strong>${fmt(r.balance)}</strong></td>
-                  </tr>
-                `
-              )
-              .join("");
-
-            return `
-              <section class="fy-section">
-                <div class="fy-header">
-                  <span class="fy-badge">${escapeHtml(g.fy)}</span>
-                </div>
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Transaction Date</th>
-                        <th>Chq No</th>
-                        <th>Particulars</th>
-                        <th class="num">Debit</th>
-                        <th class="num">Credit</th>
-                        <th class="num">Balance</th>
-                      </tr>
-                    </thead>
-                    <tbody>${rowsHtml}</tbody>
-                    <tfoot>
-                      <tr class="fy-total-row">
-                        <td colspan="3">${escapeHtml(g.fy)} Totals</td>
-                        <td class="num debit">${fmt(g.debit)}</td>
-                        <td class="num credit">${fmt(g.credit)}</td>
-                        <td class="num">${fmt(g.closing)}</td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-              </section>
-            `;
-          })
-          .join("");
+        els.fyContainer.innerHTML = visibleGroups.map((g) => {
+          const rowsHtml = g.rows.map((r) => `
+            <tr>
+              <td class="date-col">${escapeHtml(formatDateDDMMMYY(r.date))}</td>
+              <td class="chq">${escapeHtml(r.chqNo || "—")}</td>
+              <td><div class="particulars-cell"><span>${escapeHtml(r.particulars)}</span><div class="row-menu"><button type="button" class="dots-btn" data-toggle-menu aria-label="Transaction options" aria-expanded="false">⋮</button><div class="menu-dropdown" role="menu"><button type="button" class="menu-item" role="menuitem" data-action="edit" data-id="${escapeHtml(r.id)}">Edit</button><button type="button" class="menu-item del" role="menuitem" data-action="delete" data-id="${escapeHtml(r.id)}">Delete</button></div></div></div></td>
+              <td class="num debit">${r.debit ? fmt(r.debit) : ""}</td>
+              <td class="num credit">${r.credit ? fmt(r.credit) : ""}</td>
+              <td class="num"><strong>${fmt(r.balance)}</strong></td>
+            </tr>`).join("");
+          return `<section class="fy-section"><div class="fy-header"><span class="fy-badge">${escapeHtml(g.fy)}</span></div><div class="table-wrap"><table><thead><tr><th>Transaction Date</th><th>Chq No</th><th>Particulars</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr class="fy-total-row"><td colspan="3">${escapeHtml(g.fy)} Totals</td><td class="num debit">${fmt(g.debit)}</td><td class="num credit">${fmt(g.credit)}</td><td class="num">${fmt(g.closing)}</td></tr></tfoot></table></div></section>`;
+        }).join("");
       }
-
       if (shouldPersist) persistState();
     }
 
-    // Account switching & metadata updates
-    els.accountSelect.addEventListener("change", (e) => {
-      appState.activeAccountId = e.target.value;
-      els.fyFilter.value = "ALL";
-      render();
+    els.bankSelect.addEventListener("change", (e) => {
+      const firstMatch = appState.accounts.find((a) => ((a.bankName || "").trim() || "Primary Bank") === e.target.value);
+      if (firstMatch) { appState.activeAccountId = firstMatch.id; els.fyFilter.value = "ALL"; render(); }
     });
-
-    els.holderName.addEventListener("input", (e) => {
-      getActiveAccount().holderName = e.target.value;
-      renderAccountSelect();
-      persistState();
-    });
-
-    els.accountType.addEventListener("change", (e) => {
-      getActiveAccount().accountType = e.target.value;
-      renderAccountSelect();
-      persistState();
-    });
-
-    els.bankName.addEventListener("input", (e) => {
-      getActiveAccount().bankName = e.target.value.trim() || "Untitled Bank";
-      renderAccountSelect();
-      persistState();
-    });
-
-    els.branchName.addEventListener("input", (e) => { getActiveAccount().branchName = e.target.value; persistState(); });
-    els.ifscCode.addEventListener("input", (e) => {
-      const val = e.target.value.toUpperCase();
-      e.target.value = val;
-      getActiveAccount().ifscCode = val;
-      persistState();
-    });
-    els.accountNo.addEventListener("input", (e) => { getActiveAccount().accountNo = e.target.value; renderAccountSelect(); persistState(); });
-    els.openingBalance.addEventListener("change", (e) => { getActiveAccount().openingBalance = round2(e.target.value); render(); });
+    els.holderAccountSelect.addEventListener("change", (e) => { appState.activeAccountId = e.target.value; els.fyFilter.value = "ALL"; render(); });
     els.fyFilter.addEventListener("change", () => render(false));
     els.typeFilter.addEventListener("change", () => render(false));
 
-    // Add Transaction
+    const entryOrder = [els.txDate, els.chqNo, els.particulars, els.debit, els.credit];
+    entryOrder.forEach((field, idx) => {
+      field.addEventListener("keydown", (e) => { if (e.key === "Enter" && idx < entryOrder.length - 1) { e.preventDefault(); entryOrder[idx + 1].focus(); } });
+    });
+
     els.txForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      els.formError.textContent = "";
-      const date = els.txDate.value;
-      const chqNo = els.chqNo.value.trim();
-      const particulars = els.particulars.value.trim();
-      const debit = round2(els.debit.value);
-      const credit = round2(els.credit.value);
-
-      if (!date || !particulars) {
-        els.formError.textContent = "Transaction Date and Particulars are required.";
-        return;
-      }
-      if ((debit > 0 && credit > 0) || (debit === 0 && credit === 0)) {
-        els.formError.textContent = "Enter either a Debit amount or a Credit amount (not both or zero).";
-        return;
-      }
-
+      e.preventDefault(); els.formError.textContent = "";
+      const date = els.txDate.value, chqNo = els.chqNo.value.trim(), particulars = els.particulars.value.trim(), debit = round2(els.debit.value), credit = round2(els.credit.value);
+      if (!date || !particulars) { els.formError.textContent = "Transaction Date and Particulars are required."; return; }
+      if ((debit > 0 && credit > 0) || (debit === 0 && credit === 0)) { els.formError.textContent = "Enter either a Debit amount or a Credit amount (not both or zero)."; return; }
       getActiveAccount().transactions.push({ id: uid("tx"), date, chqNo, particulars, debit, credit });
-      els.chqNo.value = "";
-      els.particulars.value = "";
-      els.debit.value = "";
-      els.credit.value = "";
-      els.particulars.focus();
+      els.chqNo.value = ""; els.particulars.value = ""; els.debit.value = ""; els.credit.value = ""; els.particulars.focus();
       render();
     });
 
-    // Edit / Delete Transaction
-    function openEditTxModal(txId) {
-      const tx = getActiveAccount().transactions.find((t) => t.id === txId);
-      if (!tx) return;
-      editingTxId = txId;
-      els.editTxError.textContent = "";
-      els.eTxDate.value = tx.date;
-      els.eChqNo.value = tx.chqNo || "";
-      els.eParticulars.value = tx.particulars || "";
-      els.eDebit.value = tx.debit ? round2(tx.debit).toFixed(2) : "";
-      els.eCredit.value = tx.credit ? round2(tx.credit).toFixed(2) : "";
-      els.editTxModal.classList.add("open");
-      els.eParticulars.focus();
+    function openEditAccountModal() {
+      const acc = getActiveAccount(); if (!acc) return;
+      els.eaHolderName.value = acc.holderName || ""; els.eaAccountType.value = acc.accountType === "Current Account" ? "Current Account" : "Savings Account";
+      els.eaBankName.value = acc.bankName || ""; els.eaBranchName.value = acc.branchName || ""; els.eaIfscCode.value = acc.ifscCode || "";
+      els.eaAccountNo.value = acc.accountNo || ""; els.eaOpening.value = round2(acc.openingBalance).toFixed(2);
+      els.editAccountModal.classList.add("open"); els.eaHolderName.focus();
     }
-
-    function closeEditTxModal() {
-      editingTxId = null;
-      els.editTxModal.classList.remove("open");
-    }
-
-    els.cancelEditTxBtn.addEventListener("click", closeEditTxModal);
-    els.editTxModal.addEventListener("click", (e) => { if (e.target === els.editTxModal) closeEditTxModal(); });
-
-    els.editTxForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      els.editTxError.textContent = "";
-      const date = els.eTxDate.value;
-      const chqNo = els.eChqNo.value.trim();
-      const particulars = els.eParticulars.value.trim();
-      const debit = round2(els.eDebit.value);
-      const credit = round2(els.eCredit.value);
-
-      if (!date || !particulars) {
-        els.editTxError.textContent = "Transaction Date and Particulars are required.";
-        return;
-      }
-      if ((debit > 0 && credit > 0) || (debit === 0 && credit === 0)) {
-        els.editTxError.textContent = "Enter either a Debit amount or a Credit amount (not both or zero).";
-        return;
-      }
-
-      const tx = getActiveAccount().transactions.find((t) => t.id === editingTxId);
-      if (!tx) return;
-      tx.date = date;
-      tx.chqNo = chqNo;
-      tx.particulars = particulars;
-      tx.debit = debit;
-      tx.credit = credit;
-      closeEditTxModal();
-      render();
+    function closeEditAccountModal() { els.editAccountModal.classList.remove("open"); }
+    els.editAccountBtn.addEventListener("click", openEditAccountModal);
+    els.cancelEditAccBtn.addEventListener("click", closeEditAccountModal);
+    els.editAccountModal.addEventListener("click", (e) => { if (e.target === els.editAccountModal) closeEditAccountModal(); });
+    els.eaIfscCode.addEventListener("input", (e) => { e.target.value = e.target.value.toUpperCase(); });
+    els.editAccountForm.addEventListener("submit", (e) => {
+      e.preventDefault(); const acc = getActiveAccount(); if (!acc) return;
+      acc.holderName = els.eaHolderName.value.trim(); acc.accountType = els.eaAccountType.value; acc.bankName = els.eaBankName.value.trim() || "Untitled Bank";
+      acc.branchName = els.eaBranchName.value.trim(); acc.ifscCode = els.eaIfscCode.value.trim().toUpperCase(); acc.accountNo = els.eaAccountNo.value.trim();
+      acc.openingBalance = round2(els.eaOpening.value); closeEditAccountModal(); render();
     });
-
-    els.fyContainer.addEventListener("click", (e) => {
-      const toggleBtn = e.target.closest("button[data-toggle-menu]");
-      if (toggleBtn) {
-        const menu = toggleBtn.closest(".row-menu");
-        const isOpen = menu.classList.contains("open");
-        closeAllRowMenus();
-        if (!isOpen) {
-          menu.classList.add("open");
-          toggleBtn.setAttribute("aria-expanded", "true");
-        }
-        return;
-      }
-      const btn = e.target.closest("button[data-action][data-id]");
-      if (!btn) return;
-      closeAllRowMenus();
-      const { action, id } = btn.dataset;
-      const acc = getActiveAccount();
-      if (action === "edit") {
-        openEditTxModal(id);
-      } else if (action === "delete") {
-        const tx = acc.transactions.find((t) => t.id === id);
-        if (!tx) return;
-        if (confirm(`Delete transaction: ${formatDateDDMMMYY(tx.date)} — ${tx.particulars}?`)) {
-          acc.transactions = acc.transactions.filter((t) => t.id !== id);
-          render();
-        }
-      }
-    });
-
-    document.addEventListener("click", (e) => { if (!e.target.closest(".row-menu")) closeAllRowMenus(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllRowMenus(); });
-
-    // New Account Modal
-    function openModal() {
-      els.newAccountForm.reset();
-      els.mAccountType.value = "Savings Account";
-      els.mOpening.value = "0.00";
-      els.accountModal.classList.add("open");
-      els.mHolderName.focus();
-    }
-    function closeModal() { els.accountModal.classList.remove("open"); }
-    els.newAccountBtn.addEventListener("click", openModal);
-    els.cancelModalBtn.addEventListener("click", closeModal);
-    els.accountModal.addEventListener("click", (e) => { if (e.target === els.accountModal) closeModal(); });
-
-    els.newAccountForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const newAcc = {
-        id: uid("acc"),
-        holderName: els.mHolderName.value.trim(),
-        accountType: els.mAccountType.value,
-        bankName: els.mBankName.value.trim() || "New Bank",
-        branchName: els.mBranchName.value.trim(),
-        ifscCode: els.mIfscCode.value.trim().toUpperCase(),
-        accountNo: els.mAccountNo.value.trim(),
-        openingBalance: round2(els.mOpening.value),
-        transactions: []
-      };
-      appState.accounts.push(newAcc);
-      appState.activeAccountId = newAcc.id;
-      els.fyFilter.value = "ALL";
-      closeModal();
-      render();
-    });
-
     els.deleteAccountBtn.addEventListener("click", () => {
       if (appState.accounts.length <= 1) return alert("At least one bank account must remain.");
       const acc = getActiveAccount();
       if (confirm(`Delete "${acc.holderName || acc.bankName} — ${acc.bankName}" and all its transactions?`)) {
-        appState.accounts = appState.accounts.filter((a) => a.id !== acc.id);
-        appState.activeAccountId = appState.accounts[0].id;
-        render();
+        appState.accounts = appState.accounts.filter((a) => a.id !== acc.id); appState.activeAccountId = appState.accounts[0].id; closeEditAccountModal(); render();
       }
     });
 
-    els.clearTxBtn.addEventListener("click", () => {
-      const acc = getActiveAccount();
-      if (!acc.transactions.length) return;
-      if (confirm(`Clear all transactions for "${acc.holderName || acc.bankName}"?`)) {
-        acc.transactions = [];
-        render();
+    function openEditTxModal(txId) {
+      const tx = getActiveAccount().transactions.find((t) => t.id === txId); if (!tx) return;
+      editingTxId = txId; els.editTxError.textContent = ""; els.eTxDate.value = tx.date; els.eChqNo.value = tx.chqNo || "";
+      els.eParticulars.value = tx.particulars || ""; els.eDebit.value = tx.debit ? round2(tx.debit).toFixed(2) : ""; els.eCredit.value = tx.credit ? round2(tx.credit).toFixed(2) : "";
+      els.editTxModal.classList.add("open"); els.eParticulars.focus();
+    }
+    function closeEditTxModal() { editingTxId = null; els.editTxModal.classList.remove("open"); }
+    els.cancelEditTxBtn.addEventListener("click", closeEditTxModal);
+    els.editTxModal.addEventListener("click", (e) => { if (e.target === els.editTxModal) closeEditTxModal(); });
+    els.editTxForm.addEventListener("submit", (e) => {
+      e.preventDefault(); els.editTxError.textContent = "";
+      const date = els.eTxDate.value, chqNo = els.eChqNo.value.trim(), particulars = els.eParticulars.value.trim(), debit = round2(els.eDebit.value), credit = round2(els.eCredit.value);
+      if (!date || !particulars) { els.editTxError.textContent = "Transaction Date and Particulars are required."; return; }
+      if ((debit > 0 && credit > 0) || (debit === 0 && credit === 0)) { els.editTxError.textContent = "Enter either a Debit amount or a Credit amount (not both or zero)."; return; }
+      const tx = getActiveAccount().transactions.find((t) => t.id === editingTxId); if (!tx) return;
+      tx.date = date; tx.chqNo = chqNo; tx.particulars = particulars; tx.debit = debit; tx.credit = credit; closeEditTxModal(); render();
+    });
+
+    els.fyContainer.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest("button[data-toggle-menu]");
+      if (toggleBtn) { const menu = toggleBtn.closest(".row-menu"); const isOpen = menu.classList.contains("open"); closeAllRowMenus(); if (!isOpen) { menu.classList.add("open"); toggleBtn.setAttribute("aria-expanded", "true"); } return; }
+      const btn = e.target.closest("button[data-action][data-id]"); if (!btn) return;
+      closeAllRowMenus(); const { action, id } = btn.dataset; const acc = getActiveAccount();
+      if (action === "edit") openEditTxModal(id);
+      else if (action === "delete") {
+        const tx = acc.transactions.find((t) => t.id === id);
+        if (tx && confirm(`Delete transaction: ${formatDateDDMMMYY(tx.date)} — ${tx.particulars}?`)) { acc.transactions = acc.transactions.filter((t) => t.id !== id); render(); }
       }
     });
 
+    document.addEventListener("click", (e) => { if (!e.target.closest(".row-menu")) closeAllRowMenus(); if (!e.target.closest("#avatarMenu")) { els.avatarMenu.classList.remove("open"); els.avatarBtn.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAllRowMenus(); els.avatarMenu.classList.remove("open"); } });
+
+    function openModal() { els.newAccountForm.reset(); els.mAccountType.value = "Savings Account"; els.mOpening.value = "0.00"; els.accountModal.classList.add("open"); els.mHolderName.focus(); }
+    function closeModal() { els.accountModal.classList.remove("open"); }
+    els.newAccountBtn.addEventListener("click", openModal); els.cancelModalBtn.addEventListener("click", closeModal);
+    els.accountModal.addEventListener("click", (e) => { if (e.target === els.accountModal) closeModal(); });
+    els.newAccountForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newAcc = { id: uid("acc"), holderName: els.mHolderName.value.trim(), accountType: els.mAccountType.value, bankName: els.mBankName.value.trim() || "New Bank", branchName: els.mBranchName.value.trim(), ifscCode: els.mIfscCode.value.trim().toUpperCase(), accountNo: els.mAccountNo.value.trim(), openingBalance: round2(els.mOpening.value), transactions: [] };
+      appState.accounts.push(newAcc); appState.activeAccountId = newAcc.id; els.fyFilter.value = "ALL"; closeModal(); render();
+    });
+
+    els.clearTxBtn.addEventListener("click", () => { const acc = getActiveAccount(); if (acc.transactions.length && confirm(`Clear all transactions for "${acc.holderName || acc.bankName}"?`)) { acc.transactions = []; render(); } });
     els.printBtn.addEventListener("click", () => window.print());
 
-    // CSV Export & Import
-    function csvCell(val) {
-      const s = String(val ?? "");
-      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    }
-
+    function csvCell(val) { const s = String(val ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
     els.exportCsvBtn.addEventListener("click", () => {
-      const acc = getActiveAccount();
-      const typeFilter = els.typeFilter.value;
-      const sorted = acc.transactions
-        .map((tx, idx) => ({ ...tx, _idx: idx }))
-        .sort((a, b) => a.date.localeCompare(b.date) || a._idx - b._idx);
-
+      const acc = getActiveAccount(), typeFilter = els.typeFilter.value;
+      const sorted = acc.transactions.map((tx, idx) => ({ ...tx, _idx: idx })).sort((a, b) => a.date.localeCompare(b.date) || a._idx - b._idx);
       const rows = [["Financial Year", "Transaction Date", "Chq No", "Particulars", "Debit", "Credit", "Balance"]];
       let running = round2(acc.openingBalance);
       for (const tx of sorted) {
-        const d = round2(tx.debit);
-        const c = round2(tx.credit);
-        running = round2(running - d + c);
+        const d = round2(tx.debit), c = round2(tx.credit); running = round2(running - d + c);
         if ((typeFilter === "DEBIT" && d === 0) || (typeFilter === "CREDIT" && c === 0)) continue;
         rows.push([getFinancialYear(tx.date), formatDateDDMMMYY(tx.date), tx.chqNo, tx.particulars, d.toFixed(2), c.toFixed(2), running.toFixed(2)]);
       }
-
-      const csv = rows.map((r) => r.map(csvCell).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${((acc.holderName || acc.bankName) + "_" + (acc.accountNo || "ledger")).replace(/[^a-z0-9_-]/gi, "_")}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const blob = new Blob([rows.map((r) => r.map(csvCell).join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = `${((acc.holderName || acc.bankName) + "_" + (acc.accountNo || "ledger")).replace(/[^a-z0-9_-]/gi, "_")}.csv`;
+      a.click(); URL.revokeObjectURL(url);
     });
 
     function parseCsvLine(line) {
-      const out = [];
-      let cur = "", inQuotes = false;
+      const out = []; let cur = "", inQuotes = false;
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
-        if (inQuotes) {
-          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
-          else if (ch === '"') inQuotes = false;
-          else cur += ch;
-        } else if (ch === '"') inQuotes = true;
-        else if (ch === ",") { out.push(cur); cur = ""; }
-        else cur += ch;
+        if (inQuotes) { if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') inQuotes = false; else cur += ch; }
+        else if (ch === '"') inQuotes = true; else if (ch === ",") { out.push(cur); cur = ""; } else cur += ch;
       }
-      out.push(cur);
-      return out;
+      out.push(cur); return out;
     }
 
     function normalizeImportedDate(raw) {
       const s = String(raw || "").trim();
       if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-      const m = s.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{2})$/);
+      let m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})$/);
+      if (m) {
+        const year = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+        return `${year}-${String(Number(m[2])).padStart(2, "0")}-${String(Number(m[1])).padStart(2, "0")}`;
+      }
+      m = s.match(/^(\d{1,2})[- ]([A-Za-z]{3})[- ](\d{2,4})$/);
       if (m) {
         const monthIdx = MONTHS.findIndex((x) => x.toLowerCase() === m[2].toLowerCase());
-        if (monthIdx >= 0) return `${2000 + Number(m[3])}-${String(monthIdx + 1).padStart(2, "0")}-${String(Number(m[1])).padStart(2, "0")}`;
+        const year = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+        if (monthIdx >= 0) return `${year}-${String(monthIdx + 1).padStart(2, "0")}-${String(Number(m[1])).padStart(2, "0")}`;
       }
-      return s;
+      return "";
     }
 
-    els.importCsvInput.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const lines = (await file.text()).split(/\r?\n/).filter((l) => l.trim());
-      if (lines.length < 2) return;
-      const header = parseCsvLine(lines[0]).map((h) => h.trim().toLowerCase());
-      const offset = header[0] === "financial year" ? 1 : 0;
+    function rowsToTransactions(rows) {
+      if (!rows.length) return [];
+      const header = (rows[0] || []).map((h) => String(h ?? "").trim().toLowerCase());
+      const hasHeader = header.some((h) => h.includes("date") || h.includes("particular") || h.includes("narration") || h.includes("debit") || h.includes("credit") || h.includes("withdrawal") || h.includes("deposit"));
+      let dateIdx = 0, chqIdx = 1, descIdx = 2, drIdx = 3, crIdx = 4;
+      if (hasHeader) {
+        const findCol = (terms) => header.findIndex((h) => terms.some((t) => h.includes(t)));
+        const d = findCol(["date", "txn date", "value date"]);
+        const q = findCol(["chq", "cheque", "ref", "utr"]);
+        const p = findCol(["particular", "narration", "description", "details"]);
+        const dr = findCol(["debit", "withdrawal", "dr"]);
+        const cr = findCol(["credit", "deposit", "cr"]);
+        if (d >= 0) dateIdx = d;
+        chqIdx = q;
+        if (p >= 0) descIdx = p;
+        if (dr >= 0) drIdx = dr;
+        if (cr >= 0) crIdx = cr;
+      }
       const imported = [];
-      for (let i = 1; i < lines.length; i++) {
-        const cols = parseCsvLine(lines[i]);
-        const date = normalizeImportedDate(cols[offset]);
-        const chqNo = (cols[offset + 1] || "").trim();
-        const particulars = (cols[offset + 2] || "").trim();
-        const debit = round2(cols[offset + 3]);
-        const credit = round2(cols[offset + 4]);
+      for (let i = hasHeader ? 1 : 0; i < rows.length; i++) {
+        const cols = rows[i] || [];
+        const date = normalizeImportedDate(cols[dateIdx]);
+        const particulars = String(cols[descIdx] ?? "").trim();
         if (!date || !particulars) continue;
+        const chqNo = chqIdx >= 0 ? String(cols[chqIdx] ?? "").trim() : "";
+        const debit = parseAmount(cols[drIdx]);
+        const credit = parseAmount(cols[crIdx]);
+        if (debit === 0 && credit === 0) continue;
         imported.push({ id: uid("tx"), date, chqNo, particulars, debit, credit });
       }
-      if (imported.length) {
+      return imported;
+    }
+
+    async function extractPdfTransactions(file) {
+      const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+      const lines = [];
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        const byY = new Map();
+        for (const item of content.items) {
+          if (!item.str || !item.str.trim()) continue;
+          const y = Math.round(item.transform[5] / 3) * 3;
+          if (!byY.has(y)) byY.set(y, []);
+          byY.get(y).push({ x: item.transform[4], str: item.str.trim() });
+        }
+        const sortedY = Array.from(byY.keys()).sort((a, b) => b - a);
+        for (const y of sortedY) {
+          const line = byY.get(y).sort((a, b) => a.x - b.x).map((t) => t.str).join(" ").replace(/\s+/g, " ").trim();
+          if (line) lines.push(line);
+        }
+      }
+
+      const txList = [];
+      const dateRegex = /^(\d{1,2}[-/]\d{1,2}[-/]\d{2,4}|\d{1,2}[- ][A-Za-z]{3}[- ]\d{2,4}|\d{4}-\d{2}-\d{2})\s+(.+)$/;
+      const amtRegex = /[\d,]+\.\d{2}/g;
+      for (const line of lines) {
+        const m = line.match(dateRegex);
+        if (!m) continue;
+        const date = normalizeImportedDate(m[1]);
+        if (!date) continue;
+        const rest = m[2];
+        const amounts = rest.match(amtRegex) || [];
+        if (amounts.length < 1) continue;
+        const isCreditHint = /\b(cr|credit|deposit|neft|imps|upi\s*cr|by\s+transfer)\b/i.test(rest);
+        const isDebitHint = /\b(dr|debit|withdrawal|atm|pos|to\s+transfer)\b/i.test(rest);
+        const txnAmt = amounts.length >= 2 ? parseAmount(amounts[amounts.length - 2]) : parseAmount(amounts[0]);
+        if (txnAmt === 0) continue;
+        const particulars = rest.replace(amtRegex, "").replace(/\b(DR|CR)\b/gi, "").replace(/\s+/g, " ").trim() || "Statement Entry";
+        const credit = isCreditHint && !isDebitHint ? txnAmt : 0;
+        const debit = credit > 0 ? 0 : txnAmt;
+        txList.push({ id: uid("tx"), date, chqNo: "", particulars, debit, credit });
+      }
+      return txList;
+    }
+
+    els.importStatementInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      els.importStatus.textContent = `Reading ${file.name}...`;
+      try {
+        let imported = [];
+        if (ext === "csv") {
+          const lines = (await file.text()).split(/\r?\n/).filter((l) => l.trim());
+          imported = rowsToTransactions(lines.map(parseCsvLine));
+        } else if (ext === "xlsx" || ext === "xls") {
+          const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+          const firstSheet = wb.Sheets[wb.SheetNames[0]];
+          imported = rowsToTransactions(XLSX.utils.sheet_to_json(firstSheet, { header: 1, raw: false }));
+        } else if (ext === "pdf") {
+          imported = await extractPdfTransactions(file);
+        } else {
+          els.importStatus.textContent = "Unsupported file format. Use CSV, XLS, XLSX, or PDF.";
+          return;
+        }
+
+        if (!imported.length) {
+          els.importStatus.textContent =
+            ext === "pdf"
+              ? "No text transactions found in that PDF. If it is a scanned image PDF, export CSV/Excel from your bank portal."
+              : "No valid transaction rows found in that file.";
+          return;
+        }
         getActiveAccount().transactions.push(...imported);
         render();
+        els.importStatus.textContent = `Imported ${imported.length} transaction(s) from ${file.name}.`;
+      } catch (err) {
+        els.importStatus.textContent = `Could not import ${file.name}: ${err.message || "parse error"}.`;
+      } finally {
+        e.target.value = "";
       }
-      e.target.value = "";
     });
 
-    // Boot auth listener
     if (hasFirebaseConfig && auth) {
       onAuthStateChanged(auth, async (user) => {
-        if (user) {
-          await loadUserLedger(user);
-          showApp(user);
-        } else {
-          showAuth();
-        }
+        if (user) { await loadUserLedger(user); showApp(user); } else { showAuth(); }
       });
     } else {
       showAuth();
