@@ -348,6 +348,7 @@
     .fy-section { border: 1px solid var(--border); border-radius: 14px; overflow: visible; margin-bottom: 22px; background: #fff; }
     .fy-header { background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 100%); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); border-radius: 13px 13px 0 0; }
     .fy-badge { background: var(--primary); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+    .fy-header-meta { font-size: 0.84rem; font-weight: 700; color: #334155; background: #fff; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 999px; }
 
     .table-wrap { overflow-x: auto; overflow-y: visible; }
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
@@ -500,6 +501,7 @@
               <option value="CREDIT">Only Credits</option>
             </select>
           </div>
+          <button type="button" class="secondary" id="fyCountsBtn">FY Tx Counts</button>
         </div>
         <div class="toolbar-group">
           <button type="button" class="secondary" id="exportCsvBtn">Export CSV</button>
@@ -515,6 +517,29 @@
       <div class="status-note no-print" id="importStatus" role="status"></div>
       <div id="fyContainer"></div>
     </main>
+  </div>
+
+  <!-- FY Transaction Counts Modal -->
+  <div class="modal-backdrop" id="fyCountsModal" role="dialog" aria-modal="true" aria-labelledby="fyCountsTitle">
+    <div class="modal">
+      <h2 id="fyCountsTitle">Transactions per Financial Year</h2>
+      <div class="table-wrap" style="margin-bottom: 16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Financial Year</th>
+              <th class="num">Total Tx</th>
+              <th class="num">Debits</th>
+              <th class="num">Credits</th>
+            </tr>
+          </thead>
+          <tbody id="fyCountsBody"></tbody>
+        </table>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary" id="closeFyCountsBtn">Close</button>
+      </div>
+    </div>
   </div>
 
   <!-- Edit Account Modal -->
@@ -618,7 +643,7 @@
       storageBucket: "bank-transaction-ledger-f5703.firebasestorage.app",
       messagingSenderId: "380205762080",
       appId: "1:380205762080:web:3ec7ec525b7d23356d5e45"
-    };
+    };[cite: 6]
 
     const hasFirebaseConfig = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
     let auth = null, db = null, currentUser = null;
@@ -654,6 +679,8 @@
       statOpening: document.getElementById("statOpening"), statDebit: document.getElementById("statDebit"),
       statCredit: document.getElementById("statCredit"), statBalance: document.getElementById("statBalance"),
       fyFilter: document.getElementById("fyFilter"), typeFilter: document.getElementById("typeFilter"),
+      fyCountsBtn: document.getElementById("fyCountsBtn"), fyCountsModal: document.getElementById("fyCountsModal"),
+      fyCountsBody: document.getElementById("fyCountsBody"), closeFyCountsBtn: document.getElementById("closeFyCountsBtn"),
       fyContainer: document.getElementById("fyContainer"), exportCsvBtn: document.getElementById("exportCsvBtn"),
       importStatementInput: document.getElementById("importStatementInput"), importStatus: document.getElementById("importStatus"),
       printBtn: document.getElementById("printBtn"), clearTxBtn: document.getElementById("clearTxBtn"),
@@ -800,7 +827,6 @@
 
     function closeAllRowMenus() { document.querySelectorAll(".row-menu.open").forEach((m) => m.classList.remove("open")); }
 
-    // 3-Step Cascade: Account Type -> Account Holder Name -> Bank Name
     function renderAccountSelectors() {
       const activeAcc = getActiveAccount();
       const activeType = getAccountType(activeAcc);
@@ -844,7 +870,9 @@
 
       for (const tx of sorted) {
         const fy = getFinancialYear(tx.date), debit = round2(tx.debit), credit = round2(tx.credit);
-        if (!fyGroups.has(fy)) fyGroups.set(fy, { fy, opening: running, debit: 0, credit: 0, closing: running, rows: [] });
+        if (!fyGroups.has(fy)) {
+          fyGroups.set(fy, { fy, opening: running, debit: 0, credit: 0, closing: running, txCount: 0, debitCount: 0, creditCount: 0, rows: [] });
+        }
         running = round2(running - debit + credit);
         totalDebit = round2(totalDebit + debit);
         totalCredit = round2(totalCredit + credit);
@@ -852,6 +880,9 @@
         group.debit = round2(group.debit + debit);
         group.credit = round2(group.credit + credit);
         group.closing = running;
+        group.txCount += 1;
+        if (debit > 0) group.debitCount += 1;
+        if (credit > 0) group.creditCount += 1;
         if (typeFilter === "ALL" || (typeFilter === "DEBIT" && debit > 0) || (typeFilter === "CREDIT" && credit > 0)) {
           group.rows.push({ id: tx.id, date: tx.date, chqNo: tx.chqNo, particulars: tx.particulars, debit, credit, balance: running });
         }
@@ -885,20 +916,52 @@
               <td class="num credit">${r.credit ? fmt(r.credit) : ""}</td>
               <td class="num"><strong>${fmt(r.balance)}</strong></td>
             </tr>`).join("");
-          return `<section class="fy-section"><div class="fy-header"><span class="fy-badge">${escapeHtml(g.fy)}</span></div><div class="table-wrap"><table><thead><tr><th>Transaction Date</th><th>Chq No</th><th>Particulars</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr class="fy-total-row"><td colspan="3">${escapeHtml(g.fy)} Totals</td><td class="num debit">${fmt(g.debit)}</td><td class="num credit">${fmt(g.credit)}</td><td class="num">${fmt(g.closing)}</td></tr></tfoot></table></div></section>`;
+          return `<section class="fy-section"><div class="fy-header"><span class="fy-badge">${escapeHtml(g.fy)}</span><span class="fy-header-meta">${g.txCount} transaction${g.txCount === 1 ? "" : "s"}</span></div><div class="table-wrap"><table><thead><tr><th>Transaction Date</th><th>Chq No</th><th>Particulars</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr class="fy-total-row"><td colspan="3">${escapeHtml(g.fy)} Totals</td><td class="num debit">${fmt(g.debit)}</td><td class="num credit">${fmt(g.credit)}</td><td class="num">${fmt(g.closing)}</td></tr></tfoot></table></div></section>`;
         }).join("");
       }
       if (shouldPersist) persistState();
     }
+
+    function openFyCountsModal() {
+      const acc = getActiveAccount();
+      if (!acc) return;
+      const counts = new Map();
+      const sorted = acc.transactions.map((tx, idx) => ({ ...tx, _idx: idx })).sort((a, b) => a.date.localeCompare(b.date) || a._idx - b._idx);
+
+      for (const tx of sorted) {
+        const fy = getFinancialYear(tx.date);
+        if (!counts.has(fy)) counts.set(fy, { total: 0, debit: 0, credit: 0 });
+        const entry = counts.get(fy);
+        entry.total += 1;
+        if (round2(tx.debit) > 0) entry.debit += 1;
+        if (round2(tx.credit) > 0) entry.credit += 1;
+      }
+
+      const keys = Array.from(counts.keys()).sort();
+      if (!keys.length) {
+        els.fyCountsBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No transactions in this account.</td></tr>`;
+      } else {
+        let grandTotal = 0, grandDebit = 0, grandCredit = 0;
+        const rowsHtml = keys.map((fy) => {
+          const c = counts.get(fy);
+          grandTotal += c.total; grandDebit += c.debit; grandCredit += c.credit;
+          return `<tr><td><strong>${escapeHtml(fy)}</strong></td><td class="num">${c.total}</td><td class="num debit">${c.debit}</td><td class="num credit">${c.credit}</td></tr>`;
+        }).join("");
+        els.fyCountsBody.innerHTML = rowsHtml + `<tr class="fy-total-row"><td>Total</td><td class="num">${grandTotal}</td><td class="num debit">${grandDebit}</td><td class="num credit">${grandCredit}</td></tr>`;
+      }
+      els.fyCountsModal.classList.add("open");
+    }
+
+    els.fyCountsBtn.addEventListener("click", openFyCountsModal);
+    els.closeFyCountsBtn.addEventListener("click", () => els.fyCountsModal.classList.remove("open"));
+    els.fyCountsModal.addEventListener("click", (e) => { if (e.target === els.fyCountsModal) els.fyCountsModal.classList.remove("open"); });
 
     els.typeSelect.addEventListener("change", (e) => {
       const match = appState.accounts.find((a) => getAccountType(a) === e.target.value);
       if (match) { appState.activeAccountId = match.id; els.fyFilter.value = "ALL"; render(); }
     });
     els.holderSelect.addEventListener("change", (e) => {
-      const match = appState.accounts.find(
-        (a) => getAccountType(a) === els.typeSelect.value && getHolderLabel(a) === e.target.value
-      );
+      const match = appState.accounts.find((a) => getAccountType(a) === els.typeSelect.value && getHolderLabel(a) === e.target.value);
       if (match) { appState.activeAccountId = match.id; els.fyFilter.value = "ALL"; render(); }
     });
     els.bankSelect.addEventListener("change", (e) => {
@@ -980,7 +1043,7 @@
     });
 
     document.addEventListener("click", (e) => { if (!e.target.closest(".row-menu")) closeAllRowMenus(); if (!e.target.closest("#avatarMenu")) { els.avatarMenu.classList.remove("open"); els.avatarBtn.setAttribute("aria-expanded", "false"); } });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAllRowMenus(); els.avatarMenu.classList.remove("open"); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAllRowMenus(); els.avatarMenu.classList.remove("open"); els.fyCountsModal.classList.remove("open"); } });
 
     function openModal() { els.newAccountForm.reset(); els.mAccountType.value = "Savings Account"; els.mOpening.value = "0.00"; els.accountModal.classList.add("open"); els.mHolderName.focus(); }
     function closeModal() { els.accountModal.classList.remove("open"); }
