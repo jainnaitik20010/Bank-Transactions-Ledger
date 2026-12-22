@@ -163,8 +163,9 @@
       cursor: pointer;
     }
 
-    #bankSelect { min-width: 155px; }
-    #holderAccountSelect { min-width: 210px; }
+    #typeSelect { min-width: 145px; }
+    #holderSelect { min-width: 170px; }
+    #bankSelect { min-width: 180px; }
 
     .avatar-menu { position: relative; display: inline-flex; align-items: center; }
 
@@ -429,8 +430,12 @@
       </div>
       <div class="header-controls no-print">
         <div class="account-bar">
+          <select id="typeSelect" aria-label="Select Account Type">
+            <option value="Savings Account">Savings Account</option>
+            <option value="Current Account">Current Account</option>
+          </select>
+          <select id="holderSelect" aria-label="Select Account Holder Name"></select>
           <select id="bankSelect" aria-label="Select Bank Name"></select>
-          <select id="holderAccountSelect" aria-label="Select Account Holder"></select>
           <button type="button" class="ghost-light" id="editAccountBtn">Edit Account</button>
           <button type="button" class="light" id="newAccountBtn">+ Add Bank Account</button>
         </div>
@@ -639,7 +644,8 @@
       backToLoginBtn: document.getElementById("backToLoginBtn"), authMsg: document.getElementById("authMsg"),
       userEmailLabel: document.getElementById("userEmailLabel"), avatarMenu: document.getElementById("avatarMenu"),
       avatarBtn: document.getElementById("avatarBtn"), logoutBtn: document.getElementById("logoutBtn"),
-      bankSelect: document.getElementById("bankSelect"), holderAccountSelect: document.getElementById("holderAccountSelect"),
+      typeSelect: document.getElementById("typeSelect"), holderSelect: document.getElementById("holderSelect"),
+      bankSelect: document.getElementById("bankSelect"),
       editAccountBtn: document.getElementById("editAccountBtn"), newAccountBtn: document.getElementById("newAccountBtn"),
       deleteAccountBtn: document.getElementById("deleteAccountBtn"), txForm: document.getElementById("txForm"),
       txDate: document.getElementById("txDate"), chqNo: document.getElementById("chqNo"),
@@ -683,6 +689,16 @@
       if (!y || !m) return "Unknown FY";
       const startYear = m >= 4 ? y : y - 1;
       return `FY ${startYear}-${String((startYear + 1) % 100).padStart(2, "0")}`;
+    }
+
+    function getAccountType(acc) {
+      return acc.accountType === "Current Account" ? "Current Account" : "Savings Account";
+    }
+    function getHolderLabel(acc) {
+      return (acc.holderName || "").trim() || "Unnamed Holder";
+    }
+    function getBankLabel(acc) {
+      return (acc.bankName || "").trim() || "Primary Bank";
     }
 
     function createDefaultState() {
@@ -784,18 +800,36 @@
 
     function closeAllRowMenus() { document.querySelectorAll(".row-menu.open").forEach((m) => m.classList.remove("open")); }
 
+    // 3-Step Cascade: Account Type -> Account Holder Name -> Bank Name
     function renderAccountSelectors() {
       const activeAcc = getActiveAccount();
-      const activeBank = (activeAcc.bankName || "").trim() || "Primary Bank";
-      const uniqueBanks = Array.from(new Set(appState.accounts.map((a) => (a.bankName || "").trim() || "Primary Bank")));
-      els.bankSelect.innerHTML = uniqueBanks.map((bank) => `<option value="${escapeHtml(bank)}" ${bank === activeBank ? "selected" : ""}>${escapeHtml(bank)}</option>`).join("");
-      const matchingAccounts = appState.accounts.filter((a) => ((a.bankName || "").trim() || "Primary Bank") === activeBank);
-      els.holderAccountSelect.innerHTML = matchingAccounts.map((acc) => {
-        const holder = (acc.holderName || "").trim() || "Unnamed Holder";
-        const typeShort = acc.accountType === "Current Account" ? "Current" : "Savings";
-        const meta = acc.accountNo ? `${typeShort} • ${acc.accountNo}` : typeShort;
-        return `<option value="${escapeHtml(acc.id)}" ${acc.id === activeAcc.id ? "selected" : ""}>${escapeHtml(holder)} (${escapeHtml(meta)})</option>`;
-      }).join("");
+      const activeType = getAccountType(activeAcc);
+      const activeHolder = getHolderLabel(activeAcc);
+
+      els.typeSelect.innerHTML = ["Savings Account", "Current Account"]
+        .map((t) => `<option value="${escapeHtml(t)}" ${t === activeType ? "selected" : ""}>${escapeHtml(t)}</option>`)
+        .join("");
+
+      const inType = appState.accounts.filter((a) => getAccountType(a) === activeType);
+      const holders = Array.from(new Set(inType.map(getHolderLabel)));
+
+      if (!holders.length) {
+        els.holderSelect.innerHTML = `<option value="">No holders</option>`;
+        els.bankSelect.innerHTML = `<option value="">No banks</option>`;
+        return;
+      }
+
+      els.holderSelect.innerHTML = holders
+        .map((h) => `<option value="${escapeHtml(h)}" ${h === activeHolder ? "selected" : ""}>${escapeHtml(h)}</option>`)
+        .join("");
+
+      const banks = inType.filter((a) => getHolderLabel(a) === activeHolder);
+      els.bankSelect.innerHTML = banks
+        .map((acc) => {
+          const label = acc.accountNo ? `${getBankLabel(acc)} • ${acc.accountNo}` : getBankLabel(acc);
+          return `<option value="${escapeHtml(acc.id)}" ${acc.id === activeAcc.id ? "selected" : ""}>${escapeHtml(label)}</option>`;
+        })
+        .join("");
     }
 
     function render(shouldPersist = true) {
@@ -857,11 +891,20 @@
       if (shouldPersist) persistState();
     }
 
-    els.bankSelect.addEventListener("change", (e) => {
-      const firstMatch = appState.accounts.find((a) => ((a.bankName || "").trim() || "Primary Bank") === e.target.value);
-      if (firstMatch) { appState.activeAccountId = firstMatch.id; els.fyFilter.value = "ALL"; render(); }
+    els.typeSelect.addEventListener("change", (e) => {
+      const match = appState.accounts.find((a) => getAccountType(a) === e.target.value);
+      if (match) { appState.activeAccountId = match.id; els.fyFilter.value = "ALL"; render(); }
     });
-    els.holderAccountSelect.addEventListener("change", (e) => { appState.activeAccountId = e.target.value; els.fyFilter.value = "ALL"; render(); });
+    els.holderSelect.addEventListener("change", (e) => {
+      const match = appState.accounts.find(
+        (a) => getAccountType(a) === els.typeSelect.value && getHolderLabel(a) === e.target.value
+      );
+      if (match) { appState.activeAccountId = match.id; els.fyFilter.value = "ALL"; render(); }
+    });
+    els.bankSelect.addEventListener("change", (e) => {
+      if (!e.target.value) return;
+      appState.activeAccountId = e.target.value; els.fyFilter.value = "ALL"; render();
+    });
     els.fyFilter.addEventListener("change", () => render(false));
     els.typeFilter.addEventListener("change", () => render(false));
 
