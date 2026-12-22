@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bank Transaction Ledger</title>
+  <title>Bank Transaction Ledger by Naitik Jain</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -160,8 +160,21 @@
       gap: 18px;
     }
 
-    .hero h1 { margin: 0 0 6px; font-size: 1.65rem; letter-spacing: -0.02em; }
-    .hero .sub { margin: 0; color: #cbd5e1; font-size: 0.92rem; }
+    .hero-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
+
+    .by-tag {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      letter-spacing: 0.01em;
+    }
 
     .header-controls {
       display: flex;
@@ -537,13 +550,13 @@
   <!-- Main Ledger App -->
   <div class="container hidden" id="appShell">
     <header class="hero">
-      <div>
+      <div class="hero-title-row">
         <h1>Bank Transaction Ledger</h1>
-        <p class="sub">Multi-account register with automatic Financial Year (Apr–Mar) bifurcation and running Balance.</p>
+        <span class="by-tag">by Naitik Jain</span>
       </div>
       <div class="header-controls no-print">
         <div class="account-bar">
-          <select id="accountSelect" aria-label="Select Bank Account by Account Holder Name"></select>
+          <select id="accountSelect" aria-label="Select Bank Account"></select>
           <button type="button" class="light" id="newAccountBtn">+ Add Bank Account</button>
         </div>
         <div class="user-pill">
@@ -789,7 +802,7 @@
       storageBucket: "bank-transaction-ledger-f5703.firebasestorage.app",
       messagingSenderId: "380205762080",
       appId: "1:380205762080:web:3ec7ec525b7d23356d5e45"
-    };
+    }; //[cite: 6]
 
     const hasFirebaseConfig = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
     let auth = null;
@@ -1090,7 +1103,7 @@
       document.querySelectorAll(".row-menu.open").forEach((m) => m.classList.remove("open"));
     }
 
-    // Populate top dropdown grouped & labeled by Account Holder Name
+    // Grouped by Account Holder Name, with option text showing Bank Name, Type & Account No. only
     function renderAccountSelect() {
       const grouped = new Map();
       for (const acc of appState.accounts) {
@@ -1104,8 +1117,9 @@
           const options = list
             .map((acc) => {
               const typeShort = acc.accountType === "Current Account" ? "Current" : "Savings";
-              const accNoPart = acc.accountNo ? ` • ${acc.accountNo}` : "";
-              const label = `${holder} — ${acc.bankName} (${typeShort}${accNoPart})`;
+              const label = acc.accountNo
+                ? `${acc.bankName} (${typeShort} • ${acc.accountNo})`
+                : `${acc.bankName} (${typeShort})`;
               return `<option value="${acc.id}" ${acc.id === appState.activeAccountId ? "selected" : ""}>${escapeHtml(label)}</option>`;
             })
             .join("");
