@@ -265,7 +265,8 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    button:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    button:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
 
     button.light { background: rgba(255, 255, 255, 0.95); color: #0f172a; border-color: transparent; padding: 8px 12px; font-size: 0.86rem; }
     button.light:hover { background: #fff; }
@@ -631,10 +632,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs";
-
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyB33UjPmgG4GbY1WRposBHkUyfQnz27YiI",
@@ -657,8 +654,19 @@
     const LOCAL_SESSION_KEY = "bank_ledger_local_session_v3";
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-    let authMode = "login", editingTxId = null;
+    let authMode = "login", editingTxId = null, pdfjsPromise = null;
     let appState = { activeAccountId: null, accounts: [] };
+
+    async function loadPdfJs() {
+      if (!pdfjsPromise) {
+        pdfjsPromise = import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs").then((mod) => {
+          mod.GlobalWorkerOptions.workerSrc =
+            "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs";
+          return mod;
+        });
+      }
+      return pdfjsPromise;
+    }
 
     const els = {
       authShell: document.getElementById("authShell"), appShell: document.getElementById("appShell"),
@@ -718,15 +726,9 @@
       return `FY ${startYear}-${String((startYear + 1) % 100).padStart(2, "0")}`;
     }
 
-    function getAccountType(acc) {
-      return acc.accountType === "Current Account" ? "Current Account" : "Savings Account";
-    }
-    function getHolderLabel(acc) {
-      return (acc.holderName || "").trim() || "Unnamed Holder";
-    }
-    function getBankLabel(acc) {
-      return (acc.bankName || "").trim() || "Primary Bank";
-    }
+    function getAccountType(acc) { return acc.accountType === "Current Account" ? "Current Account" : "Savings Account"; }
+    function getHolderLabel(acc) { return (acc.holderName || "").trim() || "Unnamed Holder"; }
+    function getBankLabel(acc) { return (acc.bankName || "").trim() || "Primary Bank"; }
 
     function createDefaultState() {
       const id = uid("acc");
@@ -806,17 +808,24 @@
 
     els.authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!auth) { setAuthMessage("Firebase Auth is not configured.", "error"); return; }
       const email = els.authEmail.value.trim(), password = els.authPassword.value;
       setAuthMessage("");
-      if (authMode === "reset") {
-        try { await sendPasswordResetEmail(auth, email); setAuthMessage("Password reset link sent to your email.", "success"); }
-        catch (err) { setAuthMessage(err.message || "Could not send reset email.", "error"); }
-        return;
-      }
+      els.authSubmitBtn.disabled = true;
       try {
-        if (authMode === "signup") await createUserWithEmailAndPassword(auth, email, password);
-        else await signInWithEmailAndPassword(auth, email, password);
-      } catch (err) { setAuthMessage(err.message || "Authentication failed.", "error"); }
+        if (authMode === "reset") {
+          await sendPasswordResetEmail(auth, email);
+          setAuthMessage("Password reset link sent to your email.", "success");
+        } else if (authMode === "signup") {
+          await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+      } catch (err) {
+        setAuthMessage(err.message || "Authentication failed.", "error");
+      } finally {
+        els.authSubmitBtn.disabled = false;
+      }
     });
 
     els.avatarBtn.addEventListener("click", (e) => { e.stopPropagation(); els.avatarBtn.setAttribute("aria-expanded", String(els.avatarMenu.classList.toggle("open"))); });
@@ -870,9 +879,7 @@
 
       for (const tx of sorted) {
         const fy = getFinancialYear(tx.date), debit = round2(tx.debit), credit = round2(tx.credit);
-        if (!fyGroups.has(fy)) {
-          fyGroups.set(fy, { fy, opening: running, debit: 0, credit: 0, closing: running, txCount: 0, debitCount: 0, creditCount: 0, rows: [] });
-        }
+        if (!fyGroups.has(fy)) fyGroups.set(fy, { fy, opening: running, debit: 0, credit: 0, closing: running, txCount: 0, debitCount: 0, creditCount: 0, rows: [] });
         running = round2(running - debit + credit);
         totalDebit = round2(totalDebit + debit);
         totalCredit = round2(totalCredit + credit);
@@ -923,11 +930,9 @@
     }
 
     function openFyCountsModal() {
-      const acc = getActiveAccount();
-      if (!acc) return;
+      const acc = getActiveAccount(); if (!acc) return;
       const counts = new Map();
       const sorted = acc.transactions.map((tx, idx) => ({ ...tx, _idx: idx })).sort((a, b) => a.date.localeCompare(b.date) || a._idx - b._idx);
-
       for (const tx of sorted) {
         const fy = getFinancialYear(tx.date);
         if (!counts.has(fy)) counts.set(fy, { total: 0, debit: 0, credit: 0 });
@@ -936,7 +941,6 @@
         if (round2(tx.debit) > 0) entry.debit += 1;
         if (round2(tx.credit) > 0) entry.credit += 1;
       }
-
       const keys = Array.from(counts.keys()).sort();
       if (!keys.length) {
         els.fyCountsBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No transactions in this account.</td></tr>`;
@@ -1136,6 +1140,7 @@
     }
 
     async function extractPdfTransactions(file) {
+      const pdfjsLib = await loadPdfJs();
       const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
       const lines = [];
       for (let p = 1; p <= pdf.numPages; p++) {
